@@ -20,7 +20,7 @@ export interface ProjectItem {
 }
 
 export interface ArchitectureLayer {
-  id: 'surfaces' | 'core' | 'intelligence';
+  id: 'surfaces' | 'core' | 'operations';
   index: string;
   title: string;
   subtitle: string;
@@ -42,25 +42,26 @@ export const STUDIO = {
   name: 'Algolaus',
   location: 'Cluj-Napoca, Romania',
   githubOrgUrl: 'https://github.com/Algolaus',
-  tagline: 'Two-founder software engineering studio shipping mobile apps, loyalty platforms, and web systems.',
+  tagline:
+    'Two-founder software engineering studio shipping mobile apps, loyalty platforms, and web systems.',
 };
 
 export const FOUNDERS: Founder[] = [
   {
     handle: '@hidmar',
     name: 'Mark-Alex Hideg',
-    role: 'Co-Founder & Software Engineer',
-    focus: 'Cross-platform Flutter architecture, Firebase backends, Gemini AI integration, and web delivery.',
+    role: 'Co-Founder · Software & AI Engineer',
+    focus: 'Cross-platform Flutter architecture, cloud backends, AI engineer, and web delivery.',
     githubUrl: 'https://github.com/hidmar',
-    stack: ['Flutter', 'Dart', 'Firebase', 'TypeScript'],
+    stack: ['Flutter', 'Dart', 'Cloud Backends', 'TypeScript'],
   },
   {
     handle: '@cerik05',
-    name: '@cerik05',
-    role: 'Co-Founder & Software Engineer',
-    focus: 'Product systems engineering, mobile & web delivery, data modeling, and operational tooling.',
+    name: 'Erik Ciotlaus',
+    role: 'Co-Founder · Software & AI Engineer',
+    focus: 'Product systems engineering, mobile & web delivery, AI expert, data modeling, and operational tooling.',
     githubUrl: 'https://github.com/cerik05',
-    stack: ['Flutter', 'React', 'Cloud Firestore', 'Node.js'],
+    stack: ['Flutter', 'React', 'Cloud DB', 'Node.js'],
   },
 ];
 
@@ -70,57 +71,57 @@ export const PROJECTS: ProjectItem[] = [
     name: 'RESHAPE',
     category: 'Fitness Club Ecosystem',
     location: 'Cluj-Napoca · Physical Club + Digital Platform',
-    accentHex: '#E8192C',
+    accentHex: '#2D9D62',
     scope: 'Flutter Mobile App · React 19 Admin Panel · Marketing Website',
     summary:
-      'End-to-end member and club operations platform uniting QR access control, class and sauna recovery booking, an embedded Gemini AI Coach, a 10-module staff reception console, and a high-contrast web presence.',
+      'End-to-end member and club operations platform uniting dynamic QR access control, class and sauna recovery booking, a personalized goal tracker, a 10-module staff reception console, and a high-contrast web presence.',
     modules: [
-      'QR Club Check-in',
-      'Classes & Sauna Recovery',
-      'Gemini AI Coach',
+      'Dynamic QR Club Pass',
+      'Classes & Recovery',
+      'Goal Tracker',
       'Reception Desk Console',
       'Members & Coaches Directory',
       'Broadcasts & Promo Codes',
     ],
-    stack: ['Flutter', 'Firebase', 'Gemini AI', 'React 19', 'TypeScript', 'Tailwind CSS'],
+    stack: ['Flutter', 'Dart', 'Cloud DB', 'React 19', 'TypeScript', 'Tailwind CSS'],
   },
   {
     id: 'nish-cafe',
     name: 'Nish Cafe',
     category: 'Specialty Coffee Loyalty App',
     location: 'Cluj-Napoca · iOS & Android',
-    accentHex: '#D99B52',
-    scope: 'Customer Loyalty App · Counter QR Stamps · In-App Assistant',
+    accentHex: '#769672',
+    scope: 'Customer Loyalty App · Counter QR Stamps · Bean Milestones',
     summary:
-      'Customer retention app built around instant counter QR scanning, digital stamp progress, reward redemption, location discovery, an in-app assistant, and staff verification tools.',
+      'Customer retention app built around instant counter QR scanning, stepped bean reward milestones, seasonal micro-lots, location discovery, and staff verification tools.',
     modules: [
       'QR Stamp Scanner',
+      'Stepped Bean Milestones',
       'Rewards Catalog',
-      'Loyalty Ledger',
+      'Seasonal Micro-Lots',
       'Location Finder',
-      'In-App Assistant',
       'Staff Admin Tools',
     ],
-    stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Cloud Functions'],
+    stack: ['Flutter', 'Dart', 'Cloud Auth', 'Cloud DB', 'Serverless'],
   },
   {
     id: 'nobila-casa',
     name: 'Nobila Casa',
     category: 'Home Decor Retail & Loyalty',
     location: 'Romania · Multi-Showroom Retail',
-    accentHex: '#C89B7B',
+    accentHex: '#C9A96E',
     scope: 'Mobile Commerce · Loyalty Wallet · Showroom & Staff Tools',
     summary:
       'Native mobile shopping and loyalty experience connecting curated home-decor catalogs, wishlists, checkout, order tracking, physical showroom lookup, and staff verification.',
     modules: [
       'Product Catalog',
+      'VIP Loyalty Card',
       'Wishlist & Checkout',
       'Order Tracking',
       'Showroom Directory',
-      'Loyalty Wallet',
-      'Staff & Admin Views',
+      'Staff POS Scanner',
     ],
-    stack: ['Flutter', 'Dart', 'Firebase', 'Cloud Firestore'],
+    stack: ['Flutter', 'Dart', 'Cloud DB', 'POS Sync'],
   },
 ];
 
@@ -143,7 +144,7 @@ export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     id: 'core',
     index: '02',
     title: 'Realtime Core',
-    subtitle: 'Auth, Rules, Firestore & Cloud Functions',
+    subtitle: 'Auth, Realtime DB & Serverless Logic',
     description:
       'Shared Firebase Authentication, strictly scoped Firestore Security Rules, and server-side Cloud Functions that enforce every stamp, booking, and check-in.',
     nodes: [
@@ -154,15 +155,15 @@ export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     latencyLabel: 'Realtime Sync',
   },
   {
-    id: 'intelligence',
+    id: 'operations',
     index: '03',
-    title: 'AI & Operations',
-    subtitle: 'Gemini Assistants, QR Hardware & Analytics',
+    title: 'Venue Operations',
+    subtitle: 'QR Hardware, Staff Desks & Telemetry',
     description:
-      'Embedded Gemini AI coaching and customer assistants alongside counter QR workflows and live reception telemetry.',
+      'Sub-second counter QR workflows, live reception consoles, and real-time occupancy and loyalty telemetry.',
     nodes: [
-      { label: 'Gemini AI SDK', detail: 'Contextual training guidance and menu assistants' },
       { label: 'QR Counter Flow', detail: 'Sub-second check-in and loyalty stamp verification' },
+      { label: 'Staff & POS Desks', detail: 'Reception lookup, class rosters, and live order queues' },
       { label: 'Ops Telemetry', detail: 'Occupancy tracking, reward redemption, and campaign reach' },
     ],
     latencyLabel: 'Audited & Scoped',
@@ -185,7 +186,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Digital stamps, wallets, and reward ledgers',
     description:
       'Atomic Cloud Function transactions prevent double-scans while giving hospitality and retail venues immediate repeat-visit loops.',
-    stack: ['Cloud Functions', 'Firestore Rules', 'QR Tokens'],
+    stack: ['Cloud Functions', 'Security Rules', 'QR Tokens'],
     span: 'standard',
   },
   {
@@ -198,12 +199,12 @@ export const CAPABILITIES: CapabilityItem[] = [
     span: 'standard',
   },
   {
-    id: 'ai',
-    eyebrow: '04 / APPLIED AI',
-    title: 'Embedded Gemini AI coaches and in-app assistants',
+    id: 'cloud',
+    eyebrow: '04 / CLOUD & SECURITY',
+    title: 'Realtime cloud backends, security rules & serverless APIs',
     description:
-      'Practical AI features integrated directly inside member workflows using Firebase AI Logic—context-aware coaching for fitness and guided product discovery for cafes.',
-    stack: ['Gemini AI', 'Firebase AI Logic', 'Structured Output'],
+      'Production backend engineering with role-gated authentication, atomic database transactions, strict security rules, and automated release pipelines.',
+    stack: ['Cloud Auth', 'Realtime DB', 'Serverless APIs', 'GitHub Actions'],
     span: 'wide',
   },
 ];
@@ -216,10 +217,10 @@ export const TECH_STACK = [
   'Vite',
   'Tailwind CSS',
   'Framer Motion',
-  'Firebase Auth',
-  'Cloud Firestore',
+  'Cloud Auth',
+  'Realtime DB',
   'Cloud Functions',
-  'Gemini AI',
+  'Security Rules',
   'GitHub Actions',
 ];
 
@@ -246,5 +247,5 @@ export const SCOPE_OPTIONS = [
   'Loyalty & QR Rewards',
   'Staff Admin Console',
   'Marketing Website',
-  'Gemini AI Assistant',
+  'Cloud Backend & APIs',
 ];

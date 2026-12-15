@@ -55,7 +55,7 @@ export function ArchitectureDiagram() {
               viewBox="0 0 640 250"
               className="w-full"
               role="img"
-              aria-label="Three-layer software architecture diagram connecting Client Surfaces, Realtime Core, and AI & Operations"
+              aria-label="Three-layer software architecture diagram connecting Client Surfaces, Realtime Core, and Venue Operations"
             >
               <defs>
                 <linearGradient id="algo-pipe-1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -171,20 +171,20 @@ export function ArchitectureDiagram() {
                   Realtime DB
                 </text>
                 <text x="261" y="144" fill="#98A1B2" fontSize="11" fontFamily="Space Grotesk, sans-serif">
-                  Firestore · Functions
+                  Cloud DB · APIs
                 </text>
               </g>
 
               {/* Layer 3 Node */}
               <g
-                onClick={() => setSelectedId('intelligence')}
+                onClick={() => setSelectedId('operations')}
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setSelectedId('intelligence');
+                    setSelectedId('operations');
                   }
                 }}
               >
@@ -194,18 +194,18 @@ export function ArchitectureDiagram() {
                   width="170"
                   height="105"
                   rx="14"
-                  fill={selectedId === 'intelligence' ? '#161B22' : '#07080A'}
-                  stroke={selectedId === 'intelligence' ? '#F97316' : 'rgba(255,255,255,0.16)'}
-                  strokeWidth={selectedId === 'intelligence' ? '2' : '1.2'}
+                  fill={selectedId === 'operations' ? '#161B22' : '#07080A'}
+                  stroke={selectedId === 'operations' ? '#F97316' : 'rgba(255,255,255,0.16)'}
+                  strokeWidth={selectedId === 'operations' ? '2' : '1.2'}
                 />
                 <text x="466" y="96" fill="#F97316" fontSize="11" fontFamily="JetBrains Mono, monospace">
-                  03 / AI &amp; OPS
+                  03 / OPERATIONS
                 </text>
                 <text x="466" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
-                  Intelligence
+                  Venue Ops
                 </text>
                 <text x="466" y="144" fill="#98A1B2" fontSize="11" fontFamily="Space Grotesk, sans-serif">
-                  Gemini AI · QR Flow
+                  QR Flow · Telemetry
                 </text>
               </g>
 

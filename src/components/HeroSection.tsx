@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Pause, Play, Smartphone, Database, Cpu, Terminal } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Pause, Play, Smartphone, Database, QrCode, Terminal } from 'lucide-react';
 import { HeroShaderCanvas } from './HeroShaderCanvas';
 import { MagneticButton } from './MagneticButton';
 import { PROJECTS, STUDIO } from '../data/studio';
@@ -90,9 +90,9 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
           >
             Algolaus is a two-founder engineering studio shipping production{' '}
             <span className="text-[#F5F6F8]">Flutter</span> apps, realtime{' '}
-            <span className="text-[#F5F6F8]">Firebase</span> backends,{' '}
-            <span className="text-[#F5F6F8]">React</span> admin consoles, and embedded{' '}
-            <span className="text-[#F5F6F8]">Gemini AI</span> workflows end to end.
+            <span className="text-[#F5F6F8]">cloud</span> backends,{' '}
+            <span className="text-[#F5F6F8]">React</span> admin consoles, and{' '}
+            <span className="text-[#F5F6F8]">custom web platforms</span> end to end.
           </motion.p>
 
           <motion.div
@@ -168,11 +168,11 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#F5F6F8]">
                   <Database className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
-                  Firestore
+                  Cloud DB
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#F5F6F8]">
-                  <Cpu className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-                  Gemini AI
+                  <QrCode className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+                  Admin &amp; QR
                 </span>
               </div>
               <svg viewBox="0 0 320 28" className="mt-2.5 h-7 w-full" aria-hidden="true">

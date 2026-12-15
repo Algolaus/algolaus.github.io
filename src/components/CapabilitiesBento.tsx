@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, LayoutDashboard, Pause, Play, QrCode, Smartphone } from 'lucide-react';
+import { LayoutDashboard, Pause, Play, QrCode, ShieldCheck, Smartphone } from 'lucide-react';
 import { CAPABILITIES, TECH_STACK } from '../data/studio';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -8,7 +8,7 @@ const ICONS: Record<string, typeof Smartphone> = {
   mobile: Smartphone,
   loyalty: QrCode,
   web: LayoutDashboard,
-  ai: Cpu,
+  cloud: ShieldCheck,
 };
 
 export function CapabilitiesBento() {

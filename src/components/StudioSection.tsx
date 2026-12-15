@@ -17,9 +17,9 @@ export function StudioSection() {
               Two engineers. Zero agency layers.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#98A1B2]">
-              Algolaus was founded in Cluj-Napoca around a straightforward principle: the same
-              people who architect the Firestore security rules should polish the mobile gestures
-              and ship the admin console.
+              Algolaus was founded in Cluj-Napoca by two software and AI engineers around a
+              straightforward principle: the same people who architect the cloud backend and
+              security rules should polish the mobile gestures and ship the admin console.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -55,7 +55,12 @@ export function StudioSection() {
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-[#161B22] font-[family-name:var(--font-heading)] text-lg font-extrabold text-[#38BDF8]">
-                          {founder.handle.slice(1, 3).toUpperCase()}
+                          {founder.name
+                            .split(' ')
+                            .map((part) => part[0])
+                            .join('')
+                            .slice(0, 2)
+                            .toUpperCase()}
                         </div>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#07080A] px-3 py-1 font-mono text-xs text-[#98A1B2]">
                           <Code2 className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
