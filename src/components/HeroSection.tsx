@@ -3,17 +3,17 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Pause, Play, Smartphone, Database, QrCode, Terminal } from 'lucide-react';
 import { HeroShaderCanvas } from './HeroShaderCanvas';
 import { MagneticButton } from './MagneticButton';
-import { PROJECTS, STUDIO } from '../data/studio';
+import { PROJECTS, STUDIO, type ProjectItem } from '../data/studio';
 
 interface HeroSectionProps {
-  onSelectProject: (id: 'reshape' | 'nish-cafe' | 'nobila-casa') => void;
+  onSelectProject: (id: ProjectItem['id']) => void;
 }
 
 export function HeroSection({ onSelectProject }: HeroSectionProps) {
   const [shaderPaused, setShaderPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const handleJumpToProject = (id: 'reshape' | 'nish-cafe' | 'nobila-casa') => {
+  const handleJumpToProject = (id: ProjectItem['id']) => {
     onSelectProject(id);
     const el = document.getElementById('projects');
     if (el) {
@@ -127,7 +127,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
             <div>
               <div className="font-mono text-xs text-[#98A1B2]">CORE STACK</div>
               <div className="mt-1 font-[family-name:var(--font-heading)] text-lg font-bold text-[#F5F6F8]">
-                Flutter + React
+                Flutter · Swift · React
               </div>
             </div>
             <div>

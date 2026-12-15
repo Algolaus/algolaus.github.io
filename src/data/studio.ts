@@ -8,7 +8,7 @@ export interface Founder {
 }
 
 export interface ProjectItem {
-  id: 'reshape' | 'nish-cafe' | 'nobila-casa';
+  id: 'reshape' | 'nish-cafe' | 'calora';
   name: string;
   category: string;
   location: string;
@@ -17,6 +17,7 @@ export interface ProjectItem {
   summary: string;
   modules: string[];
   stack: string[];
+  repoUrl?: string;
 }
 
 export interface ArchitectureLayer {
@@ -51,17 +52,44 @@ export const FOUNDERS: Founder[] = [
     handle: '@hidmar',
     name: 'Mark-Alex Hideg',
     role: 'Co-Founder · Software & AI Engineer',
-    focus: 'Cross-platform Flutter architecture, cloud backends, AI engineer, and web delivery.',
+    focus:
+      'Full-stack mobile, systems, and AI engineer—building native iOS (SwiftUI), cross-platform Flutter, Python & C++ graphics/systems, and modern web platforms.',
     githubUrl: 'https://github.com/hidmar',
-    stack: ['Flutter', 'Dart', 'Cloud Backends', 'TypeScript'],
+    stack: [
+      'Swift',
+      'SwiftUI',
+      'Python',
+      'Flutter',
+      'Dart',
+      'TypeScript',
+      'React',
+      'C++',
+      'Java',
+      'OpenGL / GLSL',
+      'SQL',
+      'VHDL',
+    ],
   },
   {
     handle: '@cerik05',
     name: 'Erik Ciotlaus',
     role: 'Co-Founder · Software & AI Engineer',
-    focus: 'Product systems engineering, mobile & web delivery, AI expert, data modeling, and operational tooling.',
+    focus:
+      'Product systems and AI expert—architecting cross-platform mobile apps, Python & Node.js services, web platforms, data models, and operational tooling.',
     githubUrl: 'https://github.com/cerik05',
-    stack: ['Flutter', 'React', 'Cloud DB', 'Node.js'],
+    stack: [
+      'Python',
+      'Flutter',
+      'Dart',
+      'TypeScript',
+      'React',
+      'Node.js',
+      'Java',
+      'Kotlin',
+      'Swift',
+      'SQL',
+      'Cloud DB',
+    ],
   },
 ];
 
@@ -105,23 +133,24 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Flutter', 'Dart', 'Cloud Auth', 'Cloud DB', 'Serverless'],
   },
   {
-    id: 'nobila-casa',
-    name: 'Nobila Casa',
-    category: 'Home Decor Retail & Loyalty',
-    location: 'Romania · Multi-Showroom Retail',
-    accentHex: '#C9A96E',
-    scope: 'Mobile Commerce · Loyalty Wallet · Showroom & Staff Tools',
+    id: 'calora',
+    name: 'Calora',
+    category: 'iOS Nutrition & Calorie Tracker',
+    location: 'iOS 17+ · Native SwiftUI App',
+    accentHex: '#FF7A7A',
+    scope: 'SwiftUI iOS App · WidgetKit & Lock Screen Capture · HealthKit',
     summary:
-      'Native mobile shopping and loyalty experience connecting curated home-decor catalogs, wishlists, checkout, order tracking, physical showroom lookup, and staff verification.',
+      'Native iOS nutrition tracker designed around Apple Human Interface Guidelines—uniting sub-second food and barcode camera scanning, voice logging, calorie and macro rings, Apple HealthKit sync, and live Home Screen widgets.',
     modules: [
-      'Product Catalog',
-      'VIP Loyalty Card',
-      'Wishlist & Checkout',
-      'Order Tracking',
-      'Showroom Directory',
-      'Staff POS Scanner',
+      '1-Tap Food & Barcode Camera',
+      'Voice & Quick Text Logging',
+      'Calorie & Macro Ring Dashboard',
+      'Home Screen & Lock Widgets',
+      'Apple HealthKit Sync',
+      '7-Day Swift Charts Analytics',
     ],
-    stack: ['Flutter', 'Dart', 'Cloud DB', 'POS Sync'],
+    stack: ['Swift', 'SwiftUI', 'WidgetKit', 'HealthKit', 'AVFoundation', 'Supabase'],
+    repoUrl: 'https://github.com/hidmar/Calora',
   },
 ];
 
@@ -210,17 +239,22 @@ export const CAPABILITIES: CapabilityItem[] = [
 ];
 
 export const TECH_STACK = [
+  'Swift',
+  'SwiftUI',
+  'Python',
   'Flutter',
   'Dart',
-  'React 19',
   'TypeScript',
-  'Vite',
-  'Tailwind CSS',
-  'Framer Motion',
-  'Cloud Auth',
+  'React 19',
+  'Node.js',
+  'C++',
+  'Java',
+  'Kotlin',
+  'OpenGL / GLSL',
+  'SQL',
+  'Supabase',
   'Realtime DB',
-  'Cloud Functions',
-  'Security Rules',
+  'Tailwind CSS',
   'GitHub Actions',
 ];
 

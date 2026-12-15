@@ -23,7 +23,7 @@
 | :--- | :--- | :--- |
 | **RESHAPE** | Fitness Club Ecosystem | Flutter mobile app (QR check-in, class & sauna booking, goal tracker), React 19 + TypeScript staff admin console, and marketing website |
 | **Nish Cafe** | Specialty Coffee Loyalty | Flutter iOS & Android app with counter QR stamp scanning, stepped bean milestones, rewards catalog, location discovery, and realtime cloud sync |
-| **Nobila Casa** | Home Decor Retail & Loyalty | Native Flutter shopping & loyalty wallet uniting product catalog, wishlists, checkout, order tracking, and multi-showroom directory |
+| [**Calora**](https://github.com/hidmar/Calora) | iOS Nutrition & Calorie Tracker | Native SwiftUI iOS app with 1-tap food & barcode camera scanning, voice logging, macro ring dashboard, Apple HealthKit, WidgetKit widgets, and Supabase sync |
 
 ---
 
@@ -37,7 +37,7 @@
 ## Tech Stack & Design System
 
 - **Frontend & Motion:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, WebGL GLSL Shader
-- **Core Product Stack:** Flutter, Dart, Cloud Databases (Firestore), Serverless Functions
+- **Core Product Stack:** Flutter, Dart, Swift, SwiftUI, Python, TypeScript, React, C++, Java, SQL, Supabase, Cloud Databases (Firestore), Serverless Functions
 - **Design Rules:** See [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) for the three-layer CSS token architecture, typography, and motion physics.
 
 ---

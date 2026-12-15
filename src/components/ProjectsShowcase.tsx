@@ -1,21 +1,22 @@
 import { useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  ArrowUpRight,
+  Camera,
   Check,
+  Clock,
   Coffee,
   Dumbbell,
   Flame,
-  Heart,
   Home,
   LayoutDashboard,
-  MapPin,
   Minus,
+  PieChart,
   Plus,
   QrCode,
   RotateCcw,
-  ShoppingBag,
+  ScanBarcode,
   Sparkles,
-  Store,
   Target,
   User,
   Users,
@@ -39,44 +40,6 @@ const NISH_MILESTONES = [
   { beans: 8, reward: 'Free Double Espresso' },
   { beans: 10, reward: 'Free Flat White / V60' },
   { beans: 15, reward: 'Artisan Pastry' },
-];
-
-const NOBILA_SHOWROOMS = [
-  {
-    city: 'Cluj-Napoca',
-    mall: 'Iulius Mall',
-    address: 'Str. Alexandru Vaida Voevod 53',
-    hours: 'L–D: 10:00 – 22:00',
-  },
-  {
-    city: 'București',
-    mall: 'Băneasa Shopping City',
-    address: 'Șos. București-Ploiești 42D',
-    hours: 'L–D: 10:00 – 22:00',
-  },
-  {
-    city: 'Timișoara',
-    mall: 'Iulius Town',
-    address: 'Piața Consiliul Europei 2',
-    hours: 'L–D: 10:00 – 22:00',
-  },
-];
-
-const NOBILA_CATALOG = [
-  {
-    id: 'candela',
-    name: 'Sfeșnic Relief Candela',
-    brand: 'Ritzenhoff',
-    price: '19,90 RON',
-    saleBadge: null,
-  },
-  {
-    id: 'masa',
-    name: 'Set Arta Mesei · Porțelan',
-    brand: 'Nobila Casa',
-    price: '289,00 RON',
-    saleBadge: '-20%',
-  },
 ];
 
 function QrMatrixSvg({
@@ -727,195 +690,343 @@ function NishInteractivePreview() {
   );
 }
 
-function NobilaInteractivePreview() {
-  const [tab, setTab] = useState<'vip' | 'showrooms'>('vip');
-  const [city, setCity] = useState('Cluj-Napoca');
-  const [liked, setLiked] = useState<string[]>(['candela']);
+interface CaloraMeal {
+  id: string;
+  name: string;
+  time: string;
+  kcal: number;
+  p: number;
+  c: number;
+  f: number;
+}
 
-  const toggleLike = (id: string) => {
-    setLiked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+const CALORA_INITIAL_MEALS: CaloraMeal[] = [
+  { id: 'oat', name: 'Protein Oats & Berries', time: '08:15', kcal: 460, p: 32, c: 58, f: 11 },
+  { id: 'chicken', name: 'Chicken Avocado Wrap', time: '12:50', kcal: 520, p: 38, c: 44, f: 18 },
+];
+
+const CALORA_YESTERDAY_MEALS: CaloraMeal[] = [
+  { id: 'eggs', name: 'Sourdough & Poached Eggs', time: '08:30', kcal: 510, p: 30, c: 42, f: 22 },
+  { id: 'steak', name: 'Sirloin & Roasted Sweet Potato', time: '14:10', kcal: 840, p: 64, c: 68, f: 28 },
+  { id: 'cottage', name: 'Cottage Cheese & Almonds', time: '19:45', kcal: 760, p: 58, c: 62, f: 19 },
+];
+
+function CaloraProgressRing({
+  size,
+  strokeWidth,
+  progress,
+  color,
+}: {
+  size: number;
+  strokeWidth: number;
+  progress: number;
+  color: string;
+}) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(1, progress));
+  const dashOffset = circumference * (1 - clamped);
+
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        fill="none"
+        stroke="rgba(255,255,255,0.1)"
+        strokeWidth={strokeWidth}
+      />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        fill="none"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeDasharray={circumference}
+        strokeDashoffset={dashOffset}
+        style={{ transition: 'stroke-dashoffset 0.35s ease' }}
+      />
+    </svg>
+  );
+}
+
+function CaloraInteractivePreview() {
+  const [day, setDay] = useState<'Today' | 'Yesterday' | 'Mon'>('Today');
+  const [iosTab, setIosTab] = useState<'dashboard' | 'history' | 'profile'>('dashboard');
+  const [todayMeals, setTodayMeals] = useState<CaloraMeal[]>(CALORA_INITIAL_MEALS);
+
+  const calorieGoal = 2200;
+  const meals = day === 'Today' ? todayMeals : CALORA_YESTERDAY_MEALS;
+  const totals = meals.reduce(
+    (acc, meal) => ({
+      kcal: acc.kcal + meal.kcal,
+      p: acc.p + meal.p,
+      c: acc.c + meal.c,
+      f: acc.f + meal.f,
+    }),
+    { kcal: 0, p: 0, c: 0, f: 0 }
+  );
+  const remaining = Math.max(0, calorieGoal - totals.kcal);
+
+  const logMeal = (meal: CaloraMeal) => {
+    setDay('Today');
+    setTodayMeals((prev) => [{ ...meal, id: `${meal.id}-${prev.length}` }, ...prev]);
   };
 
   return (
     <div className="flex h-full flex-col gap-4 rounded-xl border border-white/10 bg-[#07080A] p-4 sm:p-5">
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C9A96E]" aria-hidden="true" />
-          <span className="font-mono text-xs text-[#F5F6F8]">Nobila Casa · VIP &amp; Catalog</span>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FF7A7A]" aria-hidden="true" />
+          <span className="font-mono text-xs text-[#F5F6F8]">Calora · iOS Nutrition Tracker</span>
         </div>
-        <span className="font-mono text-xs text-[#C9A96E]">{liked.length} SAVED</span>
+        <span className="font-mono text-xs text-[#FF7A7A]">{remaining} KCAL LEFT</span>
       </div>
 
-      <PhoneFrame className="bg-[#FBFBFB] text-[#3C3B3B]">
-        {/* Crisp white Nobila Casa AppBar */}
-        <div className="flex items-center justify-between border-b border-[#D5D5D7]/60 bg-white px-4 py-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-extrabold tracking-[0.18em] text-[#3C3B3B]">
-              NOBILA CASA
+      <PhoneFrame className="bg-[#0D0D0F] text-white">
+        {/* Top Calora App Bar */}
+        <div className="flex items-center justify-between px-4 pt-1.5 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FF7A7A]/20 text-[#FF7A7A]">
+              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="rounded bg-[#C9A96E]/20 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#B8955A]">
-              VIP
+            <span className="text-sm font-extrabold tracking-tight text-white">Calora</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-bold">
+              <span>🔥</span>
+              <span>12</span>
+            </span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-[#1A1A1E] text-[10px] font-bold">
+              MH
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#6E6D7A]">
-            <Heart className="h-3.5 w-3.5 fill-[#C9A96E] text-[#C9A96E]" aria-hidden="true" />
-            {liked.length}
-          </span>
         </div>
 
-        <div className="flex-1 p-3.5">
+        <div className="flex-1 px-3.5 pb-3 space-y-2.5">
+          {/* Day selector */}
+          <div className="flex items-center gap-1.5">
+            {(['Today', 'Yesterday', 'Mon'] as const).map((label) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => setDay(label)}
+                className={`rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  day === label ? 'bg-white text-[#0D0D0F]' : 'bg-[#1A1A1E] text-white/65'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
           <AnimatePresence mode="wait">
-            {tab === 'vip' ? (
+            {iosTab === 'dashboard' && (
               <motion.div
-                key="nobila-vip"
+                key="calora-dashboard"
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="space-y-3"
+                className="space-y-2.5"
               >
-                {/* Champagne Gold VIP Card */}
-                <div className="flex items-center justify-between rounded-2xl bg-gradient-to-br from-[#D4B483] via-[#C9A96E] to-[#8E7D6A] p-3.5 text-white shadow-md">
+                {/* Hero Calorie Card */}
+                <div className="flex items-center justify-between rounded-[20px] bg-[#1A1A1E] p-3.5">
                   <div>
-                    <div className="text-[9px] font-semibold tracking-[0.16em] opacity-90">
-                      NOBILA CASA VIP
+                    <div className="text-3xl font-black leading-none tracking-tight text-white">
+                      {remaining}
                     </div>
-                    <div className="mt-1 text-sm font-bold">Elena Popescu · SILVER</div>
-                    <div className="mt-1 text-xs font-semibold opacity-95">1,240 puncte</div>
+                    <div className="mt-0.5 text-[10px] text-white/55">Calories left</div>
+                    <div className="mt-2.5 flex items-center gap-3 text-[10px]">
+                      <div>
+                        <span className="text-white/50">Consumed </span>
+                        <span className="font-bold text-white">{totals.kcal} kcal</span>
+                      </div>
+                      <div>
+                        <span className="text-white/50">Target </span>
+                        <span className="font-bold text-white">{calorieGoal}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="rounded-lg bg-white p-1.5 shadow-sm">
-                    <QrMatrixSvg size={44} fg="#3C3B3B" />
-                  </div>
+                  <CaloraProgressRing
+                    size={72}
+                    strokeWidth={9}
+                    progress={totals.kcal / calorieGoal}
+                    color="#FFFFFF"
+                  />
                 </div>
 
-                {/* Noutăți Exclusive */}
-                <div>
-                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6E6D7A]">
-                    Noutăți Exclusive
-                  </div>
-                  <div className="space-y-1.5">
-                    {NOBILA_CATALOG.map((item) => {
-                      const isSaved = liked.includes(item.id);
-                      return (
-                        <div
-                          key={item.id}
-                          className="flex items-center justify-between rounded-xl border border-[#D5D5D7] bg-white px-3 py-2"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="truncate text-[11px] font-bold text-[#3C3B3B]">
-                                {item.name}
-                              </span>
-                              {item.saleBadge && (
-                                <span className="rounded bg-[#EF5454] px-1.5 py-0.5 text-[9px] font-bold text-white">
-                                  {item.saleBadge}
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[10px] text-[#6E6D7A]">
-                              {item.brand} · <span className="font-semibold text-[#3C3B3B]">{item.price}</span>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => toggleLike(item.id)}
-                            aria-label={
-                              isSaved
-                                ? `Remove ${item.name} from wishlist`
-                                : `Save ${item.name} to wishlist`
-                            }
-                            aria-pressed={isSaved}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D5D5D7] bg-[#FBFBFB] cursor-pointer"
-                          >
-                            <Heart
-                              className={`h-3.5 w-3.5 ${
-                                isSaved ? 'fill-[#C9A96E] text-[#C9A96E]' : 'text-[#6E6D7A]'
-                              }`}
-                              aria-hidden="true"
-                            />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
+                {/* 3 Macro Ring Cards */}
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { label: 'Protein', current: totals.p, target: 150, color: '#FF7A7A' },
+                    { label: 'Carbs', current: totals.c, target: 200, color: '#F5C842' },
+                    { label: 'Fats', current: totals.f, target: 65, color: '#5EB8FF' },
+                  ].map((m) => (
+                    <div
+                      key={m.label}
+                      className="flex flex-col items-center rounded-2xl bg-[#1A1A1E] p-2.5 text-center"
+                    >
+                      <CaloraProgressRing
+                        size={34}
+                        strokeWidth={4}
+                        progress={m.current / m.target}
+                        color={m.color}
+                      />
+                      <div className="mt-1.5 text-[11px] font-bold text-white">{m.current}g</div>
+                      <div className="text-[9px] text-white/55">
+                        {m.label} / {m.target}g
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Quick-log Simulator */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      logMeal({
+                        id: 'salmon',
+                        name: 'Salmon Rice Bowl',
+                        time: 'Now',
+                        kcal: 520,
+                        p: 42,
+                        c: 48,
+                        f: 16,
+                      })
+                    }
+                    className="inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-xl bg-white px-2 text-[10px] font-bold text-[#0D0D0F] transition-opacity hover:opacity-90 cursor-pointer"
+                  >
+                    <Camera className="h-3 w-3" aria-hidden="true" />
+                    <span>+ Salmon Bowl</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      logMeal({
+                        id: 'yogurt',
+                        name: 'Greek Yogurt',
+                        time: 'Now',
+                        kcal: 180,
+                        p: 18,
+                        c: 12,
+                        f: 5,
+                      })
+                    }
+                    className="inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-xl bg-[#1A1A1E] px-2 text-[10px] font-semibold text-white hover:bg-[#242429] cursor-pointer"
+                  >
+                    <ScanBarcode className="h-3 w-3 text-[#5EB8FF]" aria-hidden="true" />
+                    <span>+ Yogurt</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTodayMeals(CALORA_INITIAL_MEALS)}
+                    aria-label="Reset logged meals"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#1A1A1E] text-white/70 hover:text-white cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  </button>
                 </div>
               </motion.div>
-            ) : (
+            )}
+
+            {iosTab === 'history' && (
               <motion.div
-                key="nobila-showrooms"
+                key="calora-history"
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="space-y-2"
+                className="space-y-1.5"
               >
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#6E6D7A]">
-                  Showroom-uri România
+                <div className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+                  Logged Meals ({day})
                 </div>
-                {NOBILA_SHOWROOMS.map((s) => {
-                  const selected = city === s.city;
-                  return (
-                    <button
-                      key={s.city}
-                      type="button"
-                      onClick={() => setCity(s.city)}
-                      className={`flex w-full items-center justify-between rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
-                        selected
-                          ? 'border-[#C9A96E] bg-white shadow-xs'
-                          : 'border-[#D5D5D7] bg-white/75'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#3C3B3B]">
-                          <MapPin className="h-3 w-3 text-[#B8955A]" aria-hidden="true" />
-                          <span>
-                            {s.city} · {s.mall}
-                          </span>
-                        </div>
-                        <div className="mt-0.5 text-[10px] text-[#6E6D7A]">
-                          {s.address} · {s.hours}
-                        </div>
+                {meals.slice(0, 4).map((meal) => (
+                  <div
+                    key={meal.id}
+                    className="flex items-center justify-between rounded-2xl bg-[#1A1A1E] px-3 py-2"
+                  >
+                    <div>
+                      <div className="text-[11px] font-bold text-white">{meal.name}</div>
+                      <div className="text-[9px] text-white/55">
+                        {meal.time} · P {meal.p}g · C {meal.c}g · F {meal.f}g
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#C9A96E]/20 px-2 py-0.5 text-[9px] font-semibold text-[#8E7D6A]">
-                        Rezervă
-                      </span>
-                    </button>
-                  );
-                })}
+                    </div>
+                    <span className="font-mono text-[11px] font-bold text-[#FF7A7A]">
+                      {meal.kcal} kcal
+                    </span>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+
+            {iosTab === 'profile' && (
+              <motion.div
+                key="calora-profile"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16 }}
+                className="space-y-2 rounded-[20px] bg-[#1A1A1E] p-3.5"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-bold text-white">Mark-Alex Hideg</div>
+                    <div className="text-[10px] text-white/55">Daily Target · {calorieGoal} kcal</div>
+                  </div>
+                  <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 text-[9px] font-bold text-[#4ADE80]">
+                    WidgetKit Synced
+                  </span>
+                </div>
+                <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[10px]">
+                  <span className="text-white/65">Apple HealthKit Active Energy</span>
+                  <span className="font-semibold text-[#FF7A7A]">Connected</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="text-white/65">iOS 18 Control Center</span>
+                  <span className="font-semibold text-[#5EB8FF]">3 Quick Actions</span>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        {/* Nobila Casa Bottom Navigation */}
-        <div className="grid grid-cols-3 border-t border-[#D5D5D7]/70 bg-white px-2 py-2 text-[10px] font-medium text-[#6E6D7A]">
+        {/* Calora iOS Tab Bar */}
+        <div className="grid grid-cols-3 border-t border-white/10 bg-[#141418] px-2 py-2 text-[10px] font-medium text-white/55">
           <button
             type="button"
-            onClick={() => setTab('vip')}
-            className="flex flex-col items-center gap-0.5 cursor-pointer"
+            onClick={() => setIosTab('dashboard')}
+            className={`flex flex-col items-center gap-0.5 cursor-pointer ${
+              iosTab === 'dashboard' ? 'font-bold text-white' : ''
+            }`}
           >
-            <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Acasă</span>
+            <PieChart className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Dashboard</span>
           </button>
           <button
             type="button"
-            onClick={() => setTab('vip')}
+            onClick={() => setIosTab('history')}
             className={`flex flex-col items-center gap-0.5 cursor-pointer ${
-              tab === 'vip' ? 'font-bold text-[#B8955A]' : ''
+              iosTab === 'history' ? 'font-bold text-white' : ''
             }`}
           >
-            <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Card VIP</span>
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>History</span>
           </button>
           <button
             type="button"
-            onClick={() => setTab('showrooms')}
+            onClick={() => setIosTab('profile')}
             className={`flex flex-col items-center gap-0.5 cursor-pointer ${
-              tab === 'showrooms' ? 'font-bold text-[#B8955A]' : ''
+              iosTab === 'profile' ? 'font-bold text-white' : ''
             }`}
           >
-            <Store className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Showrooms</span>
+            <User className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Profile</span>
           </button>
         </div>
       </PhoneFrame>
@@ -1033,15 +1144,28 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                    {activeProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-white/10 bg-[#161B22] px-2.5 py-1 font-mono text-xs text-[#98A1B2]"
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                    <div className="flex flex-wrap gap-2">
+                      {activeProject.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-white/10 bg-[#161B22] px-2.5 py-1 font-mono text-xs text-[#98A1B2]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    {activeProject.repoUrl && (
+                      <a
+                        href={activeProject.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-[#161B22] px-3.5 font-mono text-xs text-[#F5F6F8] transition-colors hover:border-[#38BDF8]/60 hover:text-[#38BDF8]"
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        <span>GitHub Repository</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -1049,7 +1173,7 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                 <div className="lg:col-span-6">
                   {activeProject.id === 'reshape' && <ReshapeInteractivePreview />}
                   {activeProject.id === 'nish-cafe' && <NishInteractivePreview />}
-                  {activeProject.id === 'nobila-casa' && <NobilaInteractivePreview />}
+                  {activeProject.id === 'calora' && <CaloraInteractivePreview />}
                 </div>
               </div>
             </SpotlightCard>
