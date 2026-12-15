@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Algolaus Design System Tokens
+   Three-layer token architecture: Primitives -> Semantic -> Components
+   ========================================================================== */
+
+:root {
+  /* === LAYER 1: PRIMITIVES === */
+  --palette-obsidian: #07080a;
+  --palette-carbon: #0f1216;
+  --palette-graphite: #161b22;
+  --palette-slate-900: #1c232d;
+  --palette-alabaster: #f5f6f8;
+  --palette-slate-300: #98a1b2;
+  --palette-slate-500: #647084;
+  --palette-cyan-400: #38bdf8;
+  --palette-cyan-500: #0ea5e9;
+  --palette-amber-500: #f97316;
+  --palette-green-400: #4ade80;
+  --palette-red-500: #ef4444;
+
+  /* Scoped Project Accents */
+  --project-reshape: #e8192c;
+  --project-nish: #d99b52;
+  --project-nobila: #c89b7b;
+
+  /* === LAYER 2: SEMANTIC === */
+  --color-bg: var(--palette-obsidian);
+  --color-surface: var(--palette-carbon);
+  --color-surface-elevated: var(--palette-graphite);
+  --color-surface-hover: var(--palette-slate-900);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+
+  --color-ink: var(--palette-alabaster);
+  --color-ink-muted: var(--palette-slate-300);
+  --color-ink-subtle: var(--palette-slate-500);
+
+  --color-accent: var(--palette-cyan-400);
+  --color-accent-strong: var(--palette-cyan-500);
+  --color-accent-warm: var(--palette-amber-500);
+  --color-signal-green: var(--palette-green-400);
+  --color-on-accent: #041019;
+
+  /* Typography */
+  --font-heading: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --gutter-x: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion Timing */
+  --ease-out-expo: cubic-bezier(0.2, 0, 0, 1);
+  --duration-exit: 180ms;
+  --duration-enter: 320ms;
+
+  /* === LAYER 3: COMPONENTS === */
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --btn-min-h: 44px;
+  --nav-h: 72px;
+}
