@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   html {
     background-color: var(--color-bg);
@@ -8,8 +13,10 @@
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
+    letter-spacing: -0.011em;
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -28,7 +35,7 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     color: var(--color-ink);
   }
 

@@ -130,13 +130,13 @@ export function ArchitectureDiagram() {
                   stroke={selectedId === 'surfaces' ? '#38BDF8' : 'rgba(255,255,255,0.16)'}
                   strokeWidth={selectedId === 'surfaces' ? '2' : '1.2'}
                 />
-                <text x="36" y="96" fill="#38BDF8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+                <text x="36" y="96" fill="#38BDF8" fontSize="11" fontFamily="'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
                   01 / SURFACES
                 </text>
-                <text x="36" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
+                <text x="36" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif">
                   Client Apps
                 </text>
-                <text x="36" y="144" fill="#98A1B2" fontSize="11" fontFamily="Space Grotesk, sans-serif">
+                <text x="36" y="144" fill="#98A1B2" fontSize="11" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif">
                   Flutter · React · Web
                 </text>
               </g>
@@ -164,13 +164,13 @@ export function ArchitectureDiagram() {
                   stroke={selectedId === 'core' ? '#4ADE80' : 'rgba(255,255,255,0.16)'}
                   strokeWidth={selectedId === 'core' ? '2' : '1.2'}
                 />
-                <text x="261" y="96" fill="#4ADE80" fontSize="11" fontFamily="JetBrains Mono, monospace">
+                <text x="261" y="96" fill="#4ADE80" fontSize="11" fontFamily="'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
                   02 / CORE
                 </text>
-                <text x="261" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
+                <text x="261" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif">
                   Realtime DB
                 </text>
-                <text x="261" y="144" fill="#98A1B2" fontSize="11" fontFamily="Space Grotesk, sans-serif">
+                <text x="261" y="144" fill="#98A1B2" fontSize="11" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif">
                   Cloud DB · APIs
                 </text>
               </g>
@@ -198,18 +198,18 @@ export function ArchitectureDiagram() {
                   stroke={selectedId === 'operations' ? '#F97316' : 'rgba(255,255,255,0.16)'}
                   strokeWidth={selectedId === 'operations' ? '2' : '1.2'}
                 />
-                <text x="466" y="96" fill="#F97316" fontSize="11" fontFamily="JetBrains Mono, monospace">
+                <text x="466" y="96" fill="#F97316" fontSize="11" fontFamily="'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
                   03 / OPERATIONS
                 </text>
-                <text x="466" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
+                <text x="466" y="122" fill="#F5F6F8" fontSize="15" fontWeight="700" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif">
                   Venue Ops
                 </text>
-                <text x="466" y="144" fill="#98A1B2" fontSize="11" fontFamily="Space Grotesk, sans-serif">
+                <text x="466" y="144" fill="#98A1B2" fontSize="11" fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif">
                   QR Flow · Telemetry
                 </text>
               </g>
 
-              <text x="320" y="232" textAnchor="middle" fill="#647084" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+              <text x="320" y="232" textAnchor="middle" fill="#647084" fontSize="10.5" fontFamily="'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
                 STATE UPDATES STREAM BACK TO CLIENTS
               </text>
             </svg>
