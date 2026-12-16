@@ -976,7 +976,7 @@ function CaloraInteractivePreview() {
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-white">Mark-Alex Hideg</div>
+                    <div className="text-xs font-bold text-white">Mark</div>
                     <div className="text-[10px] text-white/55">Daily Target · {calorieGoal} kcal</div>
                   </div>
                   <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 text-[9px] font-bold text-[#4ADE80]">
