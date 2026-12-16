@@ -18,18 +18,14 @@
   --palette-green-400: #4ade80;
   --palette-red-500: #ef4444;
 
-  /* Alternating Section Bands (Dark & Warm Editorial Light) */
-  --band-void: #06080b;
-  --band-obsidian: #0a0c10;
-  --band-navy-top: #0b1526;
-  --band-navy-bottom: #070b14;
-  --band-alabaster: #f5f4f0;
-  --band-stone: #eceae3;
-  --light-surface: #ffffff;
-  --light-ink: #111418;
-  --light-ink-muted: #4b5563;
-  --light-border: #e2dfd7;
-  --light-accent: #0284c7;
+  /* Cohesive Nocturnal Band Tones (Smooth Obsidian -> Graphite -> Midnight Navy) */
+  --band-void: #05070a;
+  --band-graphite: #080b10;
+  --band-carbon: #06090f;
+  --band-blueprint: #0a0f18;
+  --band-charcoal: #090d14;
+  --band-navy-top: #071222;
+  --band-navy-bottom: #05070a;
 
   /* Scoped Project Accents */
   --project-reshape: #2d9d62;

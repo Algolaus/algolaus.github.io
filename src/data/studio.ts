@@ -26,15 +26,24 @@ export interface ProcessStep {
   step: string;
   title: string;
   summary: string;
+  deliverables: string[];
+  highlight: string;
 }
 
 export type StackCategory = 'All' | 'Mobile' | 'Web' | 'Systems & Cloud';
+
+export interface StackIconRef {
+  src: string;
+  invertOnDark?: boolean;
+}
 
 export interface StackItem {
   name: string;
   category: Exclude<StackCategory, 'All'>;
   tag: string;
   dotHex: string;
+  icon?: string;
+  invertOnDark?: boolean;
 }
 
 export interface ArchitectureLayer {
@@ -287,70 +296,108 @@ export const TECH_STACK = [
   'GitHub Actions',
 ];
 
+export const TECH_ICON_MAP: Record<string, StackIconRef> = {
+  Swift: { src: '/icons/swift.svg' },
+  SwiftUI: { src: '/icons/swift.svg' },
+  Flutter: { src: '/icons/flutter.svg' },
+  Dart: { src: '/icons/dart.svg' },
+  Kotlin: { src: '/icons/kotlin.svg' },
+  WidgetKit: { src: '/icons/apple.svg', invertOnDark: true },
+  HealthKit: { src: '/icons/apple.svg', invertOnDark: true },
+  AVFoundation: { src: '/icons/apple.svg', invertOnDark: true },
+  TypeScript: { src: '/icons/typescript.svg' },
+  React: { src: '/icons/react.svg' },
+  'React 19': { src: '/icons/react.svg' },
+  'Tailwind CSS': { src: '/icons/tailwindcss.svg' },
+  Vite: { src: '/icons/vitejs.svg' },
+  'Framer Motion': { src: '/icons/framer.svg', invertOnDark: true },
+  Python: { src: '/icons/python.svg' },
+  'Node.js': { src: '/icons/nodejs.svg' },
+  'C++': { src: '/icons/c-plusplus.svg' },
+  Java: { src: '/icons/java.svg' },
+  'OpenGL / GLSL': { src: '/icons/opengl.svg' },
+  SQL: { src: '/icons/postgres.svg' },
+  VHDL: { src: '/icons/vhdl.svg' },
+  Supabase: { src: '/icons/supabase.svg' },
+  'GitHub Actions': { src: '/icons/github-actions.svg' },
+};
+
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
     title: 'Discovery & Architecture',
     summary:
       'Map user flows, physical venue constraints, data models, and security boundaries before writing UI.',
+    deliverables: ['Entity & role schema', 'Turnstile / POS threat model', 'API contract spec'],
+    highlight: 'Every venue constraint becomes a hard architectural guarantee before UI pixels start.',
   },
   {
     step: '02',
     title: 'Interface & Motion Craft',
     summary:
       'Design custom brand tokens, responsive layouts, and 60/120fps micro-interactions tailored to each product.',
+    deliverables: ['3-tier color & spacing tokens', 'Apple HIG / Material ergonomics', 'GPU-only spring specs'],
+    highlight: 'Tailored to each brand’s tactile character—never cloned from a generic SaaS template.',
   },
   {
     step: '03',
     title: 'Mobile & Web Build',
     summary:
       'Ship native SwiftUI, cross-platform Flutter, and React + TypeScript operational consoles side by side.',
+    deliverables: ['iOS & Android member apps', 'Staff desk web console', 'Offline-resilient state'],
+    highlight: 'Mark and Erik build customer surfaces and internal staff consoles in one cohesive pass.',
   },
   {
     step: '04',
     title: 'Cloud & Security Rules',
     summary:
       'Wire role-gated auth, atomic server transactions, and strict database rules from day one.',
+    deliverables: ['Signed QR token validation', 'Atomic ledger transactions', 'Scoped role claims'],
+    highlight: 'No client-side trust shortcuts—every stamp, booking, and check-in verifies server-side.',
   },
   {
     step: '05',
     title: 'Real-Device QA',
     summary:
       'Test physical QR flows, offline edge cases, accessibility, and multi-viewport ergonomics on real hardware.',
+    deliverables: ['iPhone & Android device checks', 'Reduced-motion & contrast pass', '320px–1440px responsive QA'],
+    highlight: 'Tested in physical lighting at reception gates and espresso counters—not just emulators.',
   },
   {
     step: '06',
     title: 'Launch & Continuity',
     summary:
       'Deploy via automated release pipelines and stay directly accountable for post-launch iteration.',
+    deliverables: ['Automated CI / CD builds', 'Live usage telemetry', 'Direct founder iteration'],
+    highlight: 'Zero handoff walls after release: the engineers who shipped v1 keep evolving v2.',
   },
 ];
 
 export const STACK_ITEMS: StackItem[] = [
-  { name: 'Swift', category: 'Mobile', tag: 'Native iOS', dotHex: '#38BDF8' },
-  { name: 'SwiftUI', category: 'Mobile', tag: 'iOS 17+ UI', dotHex: '#38BDF8' },
-  { name: 'Flutter', category: 'Mobile', tag: 'Cross-Platform', dotHex: '#38BDF8' },
-  { name: 'Dart', category: 'Mobile', tag: 'App Logic', dotHex: '#38BDF8' },
-  { name: 'Kotlin', category: 'Mobile', tag: 'Android SDK', dotHex: '#38BDF8' },
-  { name: 'WidgetKit', category: 'Mobile', tag: 'iOS Extensions', dotHex: '#38BDF8' },
-  { name: 'HealthKit', category: 'Mobile', tag: 'Telemetry', dotHex: '#38BDF8' },
-  { name: 'TypeScript', category: 'Web', tag: 'Type Safety', dotHex: '#34D399' },
-  { name: 'React 19', category: 'Web', tag: 'Admin & Web', dotHex: '#34D399' },
-  { name: 'Tailwind CSS', category: 'Web', tag: 'Design Tokens', dotHex: '#34D399' },
-  { name: 'Vite', category: 'Web', tag: 'Bundler', dotHex: '#34D399' },
-  { name: 'Framer Motion', category: 'Web', tag: 'Spring Motion', dotHex: '#34D399' },
-  { name: 'Python', category: 'Systems & Cloud', tag: 'Tooling & Scripts', dotHex: '#F97316' },
-  { name: 'Node.js', category: 'Systems & Cloud', tag: 'Backend APIs', dotHex: '#F97316' },
-  { name: 'C++', category: 'Systems & Cloud', tag: 'Systems Code', dotHex: '#F97316' },
-  { name: 'Java', category: 'Systems & Cloud', tag: 'OOP Systems', dotHex: '#F97316' },
-  { name: 'OpenGL / GLSL', category: 'Systems & Cloud', tag: '3D & Shaders', dotHex: '#F5C842' },
-  { name: 'SQL', category: 'Systems & Cloud', tag: 'Relational DB', dotHex: '#F5C842' },
-  { name: 'VHDL', category: 'Systems & Cloud', tag: 'Hardware Logic', dotHex: '#F5C842' },
-  { name: 'Supabase', category: 'Systems & Cloud', tag: 'Postgres & Sync', dotHex: '#34D399' },
+  { name: 'Swift', category: 'Mobile', tag: 'Native iOS', dotHex: '#F97316', icon: '/icons/swift.svg' },
+  { name: 'SwiftUI', category: 'Mobile', tag: 'iOS 17+ UI', dotHex: '#38BDF8', icon: '/icons/swift.svg' },
+  { name: 'Flutter', category: 'Mobile', tag: 'Cross-Platform', dotHex: '#38BDF8', icon: '/icons/flutter.svg' },
+  { name: 'Dart', category: 'Mobile', tag: 'App Logic', dotHex: '#38BDF8', icon: '/icons/dart.svg' },
+  { name: 'Kotlin', category: 'Mobile', tag: 'Android SDK', dotHex: '#F97316', icon: '/icons/kotlin.svg' },
+  { name: 'WidgetKit', category: 'Mobile', tag: 'iOS Extensions', dotHex: '#F5F6F8', icon: '/icons/apple.svg', invertOnDark: true },
+  { name: 'HealthKit', category: 'Mobile', tag: 'Telemetry', dotHex: '#F5F6F8', icon: '/icons/apple.svg', invertOnDark: true },
+  { name: 'TypeScript', category: 'Web', tag: 'Type Safety', dotHex: '#38BDF8', icon: '/icons/typescript.svg' },
+  { name: 'React 19', category: 'Web', tag: 'Admin & Web', dotHex: '#38BDF8', icon: '/icons/react.svg' },
+  { name: 'Tailwind CSS', category: 'Web', tag: 'Design Tokens', dotHex: '#38BDF8', icon: '/icons/tailwindcss.svg' },
+  { name: 'Vite', category: 'Web', tag: 'Bundler', dotHex: '#F5C842', icon: '/icons/vitejs.svg' },
+  { name: 'Framer Motion', category: 'Web', tag: 'Spring Motion', dotHex: '#F5F6F8', icon: '/icons/framer.svg', invertOnDark: true },
+  { name: 'Python', category: 'Systems & Cloud', tag: 'Tooling & Scripts', dotHex: '#F5C842', icon: '/icons/python.svg' },
+  { name: 'Node.js', category: 'Systems & Cloud', tag: 'Backend APIs', dotHex: '#34D399', icon: '/icons/nodejs.svg' },
+  { name: 'C++', category: 'Systems & Cloud', tag: 'Systems Code', dotHex: '#38BDF8', icon: '/icons/c-plusplus.svg' },
+  { name: 'Java', category: 'Systems & Cloud', tag: 'OOP Systems', dotHex: '#F97316', icon: '/icons/java.svg' },
+  { name: 'OpenGL / GLSL', category: 'Systems & Cloud', tag: '3D & Shaders', dotHex: '#38BDF8', icon: '/icons/opengl.svg' },
+  { name: 'SQL', category: 'Systems & Cloud', tag: 'Relational DB', dotHex: '#38BDF8', icon: '/icons/postgres.svg' },
+  { name: 'VHDL', category: 'Systems & Cloud', tag: 'Hardware Logic', dotHex: '#34D399', icon: '/icons/vhdl.svg' },
+  { name: 'Supabase', category: 'Systems & Cloud', tag: 'Postgres & Sync', dotHex: '#34D399', icon: '/icons/supabase.svg' },
   { name: 'Realtime DB', category: 'Systems & Cloud', tag: 'Live Streams', dotHex: '#34D399' },
   { name: 'Cloud Functions', category: 'Systems & Cloud', tag: 'Serverless', dotHex: '#F97316' },
   { name: 'Security Rules', category: 'Systems & Cloud', tag: 'Access Control', dotHex: '#F97316' },
-  { name: 'GitHub Actions', category: 'Systems & Cloud', tag: 'CI / CD', dotHex: '#38BDF8' },
+  { name: 'GitHub Actions', category: 'Systems & Cloud', tag: 'CI / CD', dotHex: '#38BDF8', icon: '/icons/github-actions.svg' },
 ];
 
 export const ENGINEERING_PRINCIPLES = [

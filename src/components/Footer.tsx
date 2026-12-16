@@ -47,7 +47,10 @@ export function Footer() {
       </div>
 
       <div className="studio-container mt-8 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#647084] sm:flex-row sm:items-center">
-        <span>© 2026 Algolaus. Built in Cluj-Napoca.</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>© 2026 Algolaus. Built in Cluj-Napoca.</span>
+          <span className="text-[#4B5563]">· Product names and logos are trademarks of their owners.</span>
+        </div>
         <div className="flex items-center gap-4">
           {FOUNDERS.map((f) => (
             <a

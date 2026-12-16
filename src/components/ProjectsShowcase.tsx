@@ -21,7 +21,7 @@ import {
   User,
   Users,
 } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../data/studio';
+import { PROJECTS, TECH_ICON_MAP, type ProjectItem } from '../data/studio';
 
 interface ProjectsShowcaseProps {
   activeProjectId: ProjectItem['id'];
@@ -1043,18 +1043,20 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
   };
 
   return (
-    <section id="projects" className="band-light border-b border-[#E2DFD7] py-20 md:py-28">
+    <section id="projects" className="band-graphite border-b border-white/10 py-20 md:py-28">
       <div className="studio-container">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#0284C7]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
               — 01 / Selected Work
             </span>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#111418] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl lg:text-5xl">
               Production systems,{' '}
-              <span className="text-[#0284C7]">not slide decks.</span>
+              <span className="bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] bg-clip-text text-transparent">
+                not slide decks.
+              </span>
             </h2>
-            <p className="mt-3 text-base text-[#4B5563]">
+            <p className="mt-3 text-base text-[#98A1B2]">
               Three flagship platforms—from engineering constraint to live interactive product.
             </p>
           </div>
@@ -1062,7 +1064,7 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
           {/* Quick Jump Anchor Pills */}
           <div
             aria-label="Jump to shipped project"
-            className="inline-flex flex-wrap gap-1.5 rounded-full border border-[#DDD9CF] bg-white p-1.5 shadow-xs"
+            className="inline-flex flex-wrap gap-1.5 rounded-full border border-white/12 bg-[#0B0F16] p-1.5 shadow-md"
           >
             {PROJECTS.map((project) => {
               const selected = project.id === activeProjectId;
@@ -1073,13 +1075,13 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                   onClick={() => handleJump(project.id)}
                   className={`inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
                     selected
-                      ? 'bg-[#111418] text-white'
-                      : 'text-[#4B5563] hover:bg-[#F5F4F0] hover:text-[#111418]'
+                      ? 'bg-[#38BDF8] text-[#041019]'
+                      : 'text-[#98A1B2] hover:bg-white/5 hover:text-[#F5F6F8]'
                   }`}
                 >
                   <span
                     className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: project.accentHex }}
+                    style={{ backgroundColor: selected ? '#041019' : project.accentHex }}
                     aria-hidden="true"
                   />
                   <span>{project.name}</span>
@@ -1098,16 +1100,23 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                 key={project.id}
                 id={`project-${project.id}`}
                 style={{ '--deck-index': index } as CSSProperties}
-                className="case-deck-card overflow-hidden rounded-3xl border border-[#DDD9CF] bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-7 lg:p-8"
+                className="case-deck-card specular-card relative overflow-hidden rounded-3xl p-5 sm:p-7 lg:p-8"
               >
-                {/* Top hairline project accent bar */}
+                {/* Subtle Scoped Per-Project Corner Ambient Aura */}
                 <div
                   aria-hidden="true"
-                  className="mb-6 h-1 w-16 rounded-full"
+                  className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full opacity-20 blur-3xl"
                   style={{ backgroundColor: project.accentHex }}
                 />
 
-                <div className="grid gap-7 lg:grid-cols-12 lg:items-center">
+                {/* Top hairline project accent bar */}
+                <div
+                  aria-hidden="true"
+                  className="relative z-10 mb-6 h-1 w-16 rounded-full"
+                  style={{ backgroundColor: project.accentHex }}
+                />
+
+                <div className="relative z-10 grid gap-7 lg:grid-cols-12 lg:items-center">
                   {/* Engineering Dossier Narrative */}
                   <div
                     className={`flex flex-col justify-between lg:col-span-6 ${
@@ -1116,29 +1125,29 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-3 py-1 font-mono text-[11px] font-medium text-[#0284C7]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#070A0F] px-3 py-1 font-mono text-[11px] font-medium text-[#38BDF8]">
                           // {project.category}
                         </span>
-                        <span className="font-mono text-xs text-[#6B7280]">{project.location}</span>
+                        <span className="font-mono text-xs text-[#98A1B2]">{project.location}</span>
                       </div>
 
-                      <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#111418]">
+                      <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8]">
                         {project.name}
                       </h3>
-                      <p className="mt-1 font-mono text-xs font-medium text-[#0284C7]">
+                      <p className="mt-1 font-mono text-xs font-medium text-[#38BDF8]">
                         {project.scope}
                       </p>
 
                       {/* Structured Challenge / Engineering rows */}
-                      <div className="mt-4 space-y-2.5 border-y border-[#ECEAE3] py-4 text-sm leading-relaxed text-[#4B5563]">
+                      <div className="mt-4 space-y-2.5 border-y border-white/10 py-4 text-sm leading-relaxed text-[#98A1B2]">
                         <div>
-                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">
+                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
                             challenge
                           </span>
                           <span>{project.challenge}</span>
                         </div>
                         <div>
-                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111418]">
+                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F5F6F8]">
                             engineering
                           </span>
                           <span>{project.engineering}</span>
@@ -1146,14 +1155,14 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                       </div>
 
                       <div className="mt-4">
-                        <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+                        <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#647084]">
                           Shipped Modules
                         </div>
                         <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                           {project.modules.map((mod) => (
                             <div
                               key={mod}
-                              className="flex items-center gap-2 rounded-lg border border-[#E5E2DA] bg-[#F7F6F2] px-3 py-1.5 text-xs font-medium text-[#111418]"
+                              className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#070A0F]/85 px-3 py-1.5 text-xs font-medium text-[#E5E7EB]"
                             >
                               <span
                                 className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -1169,21 +1178,34 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
                       <div className="flex flex-wrap gap-1.5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-md border border-[#E5E2DA] bg-[#F7F6F2] px-2.5 py-1 font-mono text-[11px] text-[#4B5563]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                        {project.stack.map((tech) => {
+                          const iconRef = TECH_ICON_MAP[tech];
+                          return (
+                            <span
+                              key={tech}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#070A0F]/90 px-2.5 py-1 font-mono text-[11px] text-[#CBD5E1]"
+                            >
+                              {iconRef && (
+                                <img
+                                  src={iconRef.src}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className={`h-3.5 w-3.5 object-contain ${
+                                    iconRef.invertOnDark ? 'brightness-0 invert' : ''
+                                  }`}
+                                />
+                              )}
+                              <span>{tech}</span>
+                            </span>
+                          );
+                        })}
                       </div>
                       {project.repoUrl && (
                         <a
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#111418] px-4 font-mono text-xs font-medium text-white transition-colors hover:bg-[#0284C7]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 font-mono text-xs font-semibold text-[#041019] transition-colors hover:bg-[#7DD3FC]"
                         >
                           <span>GitHub Repository</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1194,7 +1216,7 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
 
                   {/* Interactive Product Preview Column */}
                   <div className={`lg:col-span-6 ${mediaFirst ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div className="rounded-2xl bg-[#0B0E13] p-1">
+                    <div className="rounded-2xl border border-white/10 bg-[#05070A] p-1">
                       {project.id === 'reshape' && <ReshapeInteractivePreview />}
                       {project.id === 'nish-cafe' && <NishInteractivePreview />}
                       {project.id === 'calora' && <CaloraInteractivePreview />}

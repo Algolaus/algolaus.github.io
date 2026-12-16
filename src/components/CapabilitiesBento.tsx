@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, QrCode, ShieldCheck, Smartphone } from 'lucide-react';
-import { CAPABILITIES, STACK_ITEMS, type StackCategory } from '../data/studio';
+import {
+  Database,
+  LayoutDashboard,
+  QrCode,
+  ShieldCheck,
+  Smartphone,
+  Zap,
+} from 'lucide-react';
+import { CAPABILITIES, STACK_ITEMS, type StackCategory, type StackItem } from '../data/studio';
 import { SpotlightCard } from './SpotlightCard';
 
 const ICONS: Record<string, typeof Smartphone> = {
@@ -20,6 +27,16 @@ const CAP_GRADIENTS: Record<string, string> = {
 
 const STACK_CATEGORIES: StackCategory[] = ['All', 'Mobile', 'Web', 'Systems & Cloud'];
 
+function renderFallbackGlyph(item: StackItem) {
+  if (item.name === 'Cloud Functions') {
+    return <Zap className="h-5 w-5 text-[#F97316]" aria-hidden="true" />;
+  }
+  if (item.name === 'Security Rules') {
+    return <ShieldCheck className="h-5 w-5 text-[#F97316]" aria-hidden="true" />;
+  }
+  return <Database className="h-5 w-5 text-[#34D399]" aria-hidden="true" />;
+}
+
 export function CapabilitiesBento() {
   const [selectedCategory, setSelectedCategory] = useState<StackCategory>('All');
 
@@ -29,7 +46,7 @@ export function CapabilitiesBento() {
       : STACK_ITEMS.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="capabilities" className="border-b border-white/10 bg-[#06080B] py-20 md:py-28">
+    <section id="capabilities" className="border-b border-white/10 bg-[#05070A] py-20 md:py-28">
       <div className="studio-container">
         <div className="max-w-2xl">
           <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
@@ -94,8 +111,8 @@ export function CapabilitiesBento() {
           })}
         </div>
 
-        {/* Interactive Filterable Production Toolchain */}
-        <div className="mt-14 rounded-3xl border border-white/10 bg-[#0D1016] p-6 sm:p-8">
+        {/* Interactive Filterable Production Toolchain with Real Full-Color Logos */}
+        <div className="specular-card mt-14 rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
@@ -109,7 +126,7 @@ export function CapabilitiesBento() {
             <div
               role="tablist"
               aria-label="Filter technology stack by category"
-              className="inline-flex flex-wrap gap-1.5 rounded-full border border-white/10 bg-[#07080A] p-1"
+              className="inline-flex flex-wrap gap-1.5 rounded-full border border-white/10 bg-[#07090D] p-1"
             >
               {STACK_CATEGORIES.map((category) => {
                 const active = selectedCategory === category;
@@ -146,14 +163,22 @@ export function CapabilitiesBento() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-                className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#12161F] p-3.5 transition-colors hover:border-white/25"
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0E15] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-[#101622]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: item.dotHex }}
-                    aria-hidden="true"
-                  />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#141A24] p-2 transition-transform duration-200 group-hover:scale-110">
+                    {item.icon ? (
+                      <img
+                        src={item.icon}
+                        alt={item.name}
+                        className={`h-full w-full object-contain ${
+                          item.invertOnDark ? 'brightness-0 invert' : ''
+                        }`}
+                      />
+                    ) : (
+                      renderFallbackGlyph(item)
+                    )}
+                  </div>
                   <span className="font-mono text-[10px] text-[#647084]">{item.tag}</span>
                 </div>
                 <div className="mt-3 font-[family-name:var(--font-heading)] text-sm font-bold text-[#F5F6F8]">

@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Pause, Play, Smartphone, Database, QrCode, Terminal } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { HeroInteractiveStage } from './HeroInteractiveStage';
 import { HeroShaderCanvas } from './HeroShaderCanvas';
 import { MagneticButton } from './MagneticButton';
-import { PROJECTS, STUDIO, type ProjectItem } from '../data/studio';
+import { STUDIO, type ProjectItem } from '../data/studio';
 
 interface HeroSectionProps {
+  activeProjectId: ProjectItem['id'];
   onSelectProject: (id: ProjectItem['id']) => void;
 }
 
-export function HeroSection({ onSelectProject }: HeroSectionProps) {
+export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionProps) {
   const [shaderPaused, setShaderPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -32,7 +34,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
       {/* Subtle atmospheric dark scrim for guaranteed WCAG text contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07080A]/55 via-[#07080A]/35 to-[#07080A]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06080B]/50 via-[#06080B]/30 to-[#05070A]"
       />
 
       <div className="studio-container relative z-10 my-auto grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
@@ -139,89 +141,18 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Right Column: Live Studio System Stage */}
+        {/* Right Column: Interactive 3D Spatial Device Stage */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.2, 0, 0, 1] }}
           className="lg:col-span-5"
         >
-          <div className="rounded-2xl border border-white/15 bg-[#0F1216]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
-                <span className="font-mono text-xs font-medium text-[#F5F6F8]">
-                  algolaus.systems / portfolio
-                </span>
-              </div>
-              <span className="rounded-full border border-[#4ADE80]/30 bg-[#4ADE80]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#4ADE80]">
-                ACTIVE
-              </span>
-            </div>
-
-            {/* Animated Signal Pipeline Mini-Graph */}
-            <div className="my-4 rounded-xl border border-white/10 bg-[#07080A] p-3.5">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#98A1B2]">
-                <span className="inline-flex items-center gap-1.5 text-[#F5F6F8]">
-                  <Smartphone className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-                  Client
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#F5F6F8]">
-                  <Database className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
-                  Cloud DB
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#F5F6F8]">
-                  <QrCode className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-                  Admin &amp; QR
-                </span>
-              </div>
-              <svg viewBox="0 0 320 28" className="mt-2.5 h-7 w-full" aria-hidden="true">
-                <line x1="20" y1="14" x2="300" y2="14" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" strokeDasharray="4 4" />
-                <circle cx="20" cy="14" r="4" fill="#38BDF8" />
-                <circle cx="160" cy="14" r="4" fill="#4ADE80" />
-                <circle cx="300" cy="14" r="4" fill="#F97316" />
-                {!prefersReducedMotion && !shaderPaused && (
-                  <circle r="3.5" cy="14" fill="#38BDF8">
-                    <animate attributeName="cx" values="20;160;300" dur="2.8s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite" />
-                  </circle>
-                )}
-              </svg>
-            </div>
-
-            {/* Clickable Project Jump Rows */}
-            <div className="space-y-2.5">
-              {PROJECTS.map((project, idx) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => handleJumpToProject(project.id)}
-                  className="group flex min-h-[56px] w-full items-center justify-between rounded-xl border border-white/10 bg-[#161B22]/75 px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-[#1C232D] cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: project.accentHex }}
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-[#98A1B2]">0{idx + 1}</span>
-                        <span className="font-[family-name:var(--font-heading)] text-sm font-bold text-[#F5F6F8]">
-                          {project.name}
-                        </span>
-                      </div>
-                      <p className="truncate text-xs text-[#98A1B2]">{project.category}</p>
-                    </div>
-                  </div>
-                  <span className="ml-3 inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#38BDF8] transition-transform duration-200 group-hover:translate-x-0.5">
-                    Inspect
-                    <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <HeroInteractiveStage
+            activeProjectId={activeProjectId}
+            onSelectProject={onSelectProject}
+            onInspectProject={handleJumpToProject}
+          />
         </motion.div>
       </div>
 

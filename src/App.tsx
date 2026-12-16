@@ -24,7 +24,10 @@ export function App() {
         <Navbar />
 
         <main id="main-content">
-          <HeroSection onSelectProject={setActiveProjectId} />
+          <HeroSection
+            activeProjectId={activeProjectId}
+            onSelectProject={setActiveProjectId}
+          />
           <ProjectsShowcase
             activeProjectId={activeProjectId}
             onSelectProject={setActiveProjectId}

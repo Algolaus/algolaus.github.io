@@ -132,15 +132,20 @@
   opacity: 1;
 }
 
-/* Alternating Surface Bands */
-.band-light {
-  background-color: var(--band-alabaster);
-  color: var(--light-ink);
+/* Smooth Layered Nocturnal Bands */
+.band-graphite {
+  background: linear-gradient(180deg, #05070a 0%, #090d14 14%, #080b10 86%, #06090f 100%);
+  color: var(--color-ink);
 }
 
-.band-stone {
-  background-color: var(--band-stone);
-  color: var(--light-ink);
+.band-carbon {
+  background: linear-gradient(180deg, #080b10 0%, #06090f 20%, #0a0f18 100%);
+  color: var(--color-ink);
+}
+
+.band-charcoal {
+  background: linear-gradient(180deg, #05070a 0%, #090d14 20%, #071222 100%);
+  color: var(--color-ink);
 }
 
 .band-navy {
@@ -148,42 +153,37 @@
   color: var(--color-ink);
 }
 
-/* Elevated Light Editorial Card with Top-Center Spotlight Glow on Hover */
-.light-card {
+/* Dark Milled-Glass Surface with Specular Top Hairline */
+.specular-card {
   position: relative;
-  overflow: hidden;
-  background-color: var(--light-surface);
-  border: 1px solid var(--light-border);
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.045);
+  background-color: rgba(14, 19, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   transition:
-    transform 220ms var(--ease-out-expo),
-    border-color 220ms var(--ease-out-expo),
-    box-shadow 220ms var(--ease-out-expo);
+    transform 240ms var(--ease-out-expo),
+    border-color 240ms var(--ease-out-expo),
+    box-shadow 240ms var(--ease-out-expo);
 }
 
-.light-card::before {
+.specular-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset-inline: 10%;
+  top: 0;
+  height: 1px;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    360px circle at 50% 0%,
-    rgba(2, 132, 199, 0.11),
-    transparent 72%
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent
   );
-  transition: opacity 220ms var(--ease-out-expo);
 }
 
-.light-card:hover {
+.specular-card:hover {
   transform: translateY(-2px);
-  border-color: #cbd5e1;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-}
-
-.light-card:hover::before {
-  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
 }
 
 /* Sticky Stacked Case-Study Deck on Desktop */
@@ -191,7 +191,43 @@
   .case-deck-card {
     position: sticky;
     top: calc(88px + var(--deck-index, 0) * 18px);
+    background-color: #0d1219;
+    box-shadow:
+      0 -10px 36px rgba(0, 0, 0, 0.72),
+      0 28px 80px rgba(0, 0, 0, 0.72);
   }
+}
+
+/* Compositor-Only Hero Stage Animations */
+@keyframes scan-beam {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, 82px, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-scan-beam {
+  animation: scan-beam 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-ring {
+  animation: orbit-spin 28s linear infinite;
+  will-change: transform;
 }
 
 /* Link animated underline */
@@ -249,7 +285,12 @@
   }
 
   .spotlight-card:hover,
-  .light-card:hover {
+  .specular-card:hover {
     transform: none;
+  }
+
+  .hero-scan-beam,
+  .hero-orbit-ring {
+    animation: none;
   }
 }
