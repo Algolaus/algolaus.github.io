@@ -8,6 +8,7 @@ import {
   Smartphone,
   Zap,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { CAPABILITIES, STACK_ITEMS, type StackCategory, type StackItem } from '../data/studio';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -38,6 +39,7 @@ function renderFallbackGlyph(item: StackItem) {
 }
 
 export function CapabilitiesBento() {
+  const { lang, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<StackCategory>('All');
 
   const filteredStack =
@@ -50,15 +52,17 @@ export function CapabilitiesBento() {
       <div className="studio-container">
         <div className="max-w-2xl">
           <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-            — 04 / Capabilities &amp; Stack
+            — 04 / {t('Capabilities & Stack', 'Capabilități & Tehnologii')}
           </span>
           <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl">
-            Everything required from prototype to{' '}
-            <span className="text-[#38BDF8]">production</span>
+            {t('Everything required from prototype to', 'Tot ce e necesar de la prototip la')}{' '}
+            <span className="text-[#38BDF8]">{t('production', 'producție')}</span>
           </h2>
           <p className="mt-3 text-base text-[#98A1B2]">
-            Four integrated engineering disciplines so your customer app, staff dashboard, and cloud
-            rules ship together.
+            {t(
+              'Four integrated engineering disciplines so your customer app, staff dashboard, and cloud rules ship together.',
+              'Patru discipline integrate astfel încât aplicația clienților, panoul staff și regulile cloud să funcționeze unitar.'
+            )}
           </p>
         </div>
 
@@ -81,16 +85,18 @@ export function CapabilitiesBento() {
                   <div className="flex h-full flex-col justify-between gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-4">
-                        <span className="font-mono text-xs text-[#38BDF8]">{cap.eyebrow}</span>
+                        <span className="font-mono text-xs text-[#38BDF8]">
+                          {lang === 'ro' ? cap.eyebrowRo : cap.eyebrow}
+                        </span>
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#07080A]/80 text-[#38BDF8]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                       </div>
                       <h3 className="mt-4 font-[family-name:var(--font-heading)] text-xl font-bold text-[#F5F6F8] sm:text-2xl">
-                        {cap.title}
+                        {lang === 'ro' ? cap.titleRo : cap.title}
                       </h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#98A1B2]">
-                        {cap.description}
+                        {lang === 'ro' ? cap.descriptionRo : cap.description}
                       </p>
                     </div>
 
@@ -116,10 +122,13 @@ export function CapabilitiesBento() {
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-                Technology Infrastructure
+                {t('Technology Infrastructure', 'Infrastructură Tehnologică')}
               </span>
               <h3 className="mt-1.5 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#F5F6F8]">
-                Languages, frameworks &amp; systems we build on
+                {t(
+                  'Languages, frameworks & systems we build on',
+                  'Limbaje, framework-uri & sisteme pe care construim'
+                )}
               </h3>
             </div>
 

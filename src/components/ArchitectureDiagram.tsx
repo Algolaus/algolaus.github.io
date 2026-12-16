@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { ARCHITECTURE_LAYERS, type ArchitectureLayer } from '../data/studio';
 
 export function ArchitectureDiagram() {
+  const { lang, t } = useLanguage();
   const [selectedId, setSelectedId] = useState<ArchitectureLayer['id']>('core');
   const [pulsesPaused, setPulsesPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -17,10 +19,10 @@ export function ArchitectureDiagram() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-              — 03 / System Architecture
+              — 03 / {t('System Architecture', 'Arhitectură Sistem')}
             </span>
             <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl">
-              How every Algolaus platform connects
+              {t('How every Algolaus platform connects', 'Cum se conectează fiecare platformă Algolaus')}
             </h2>
           </div>
 
@@ -227,7 +229,7 @@ export function ArchitectureDiagram() {
                       : 'border-white/10 bg-[#07080A] text-[#98A1B2] hover:text-[#F5F6F8]'
                   }`}
                 >
-                  {layer.index} · {layer.title}
+                  {layer.index} · {lang === 'ro' ? layer.titleRo : layer.title}
                 </button>
               ))}
             </div>
@@ -245,19 +247,21 @@ export function ArchitectureDiagram() {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-[#38BDF8]">
-                    LAYER {activeLayer.index}
+                    {t('LAYER', 'STRAT')} {activeLayer.index}
                   </span>
                   <span className="rounded-full border border-white/15 bg-[#161B22] px-2.5 py-0.5 font-mono text-[11px] text-[#4ADE80]">
-                    {activeLayer.latencyLabel}
+                    {lang === 'ro' ? activeLayer.latencyLabelRo : activeLayer.latencyLabel}
                   </span>
                 </div>
 
                 <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#F5F6F8]">
-                  {activeLayer.title}
+                  {lang === 'ro' ? activeLayer.titleRo : activeLayer.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#98A1B2]">{activeLayer.subtitle}</p>
+                <p className="mt-1 font-mono text-xs text-[#98A1B2]">
+                  {lang === 'ro' ? activeLayer.subtitleRo : activeLayer.subtitle}
+                </p>
                 <p className="mt-4 text-sm leading-relaxed text-[#98A1B2]">
-                  {activeLayer.description}
+                  {lang === 'ro' ? activeLayer.descriptionRo : activeLayer.description}
                 </p>
 
                 <div className="mt-6 space-y-2.5">
@@ -269,7 +273,9 @@ export function ArchitectureDiagram() {
                       <div className="font-[family-name:var(--font-heading)] text-sm font-bold text-[#F5F6F8]">
                         {node.label}
                       </div>
-                      <div className="mt-0.5 text-xs text-[#98A1B2]">{node.detail}</div>
+                      <div className="mt-0.5 text-xs text-[#98A1B2]">
+                        {lang === 'ro' ? node.detailRo : node.detail}
+                      </div>
                     </div>
                   ))}
                 </div>

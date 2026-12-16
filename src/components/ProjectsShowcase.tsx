@@ -7,7 +7,9 @@ import {
   Clock,
   Coffee,
   Dumbbell,
+  FileCode2,
   Flame,
+  Globe,
   Home,
   LayoutDashboard,
   Minus,
@@ -21,11 +23,13 @@ import {
   User,
   Users,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { PROJECTS, TECH_ICON_MAP, type ProjectItem } from '../data/studio';
 
 interface ProjectsShowcaseProps {
   activeProjectId: ProjectItem['id'];
   onSelectProject: (id: ProjectItem['id']) => void;
+  onOpenCaseStudy: (id: ProjectItem['id']) => void;
 }
 
 const RESHAPE_CLASSES = [
@@ -569,122 +573,478 @@ function ReshapeInteractivePreview() {
   );
 }
 
+interface NishVoucherItem {
+  id: string;
+  customer: string;
+  reward: string;
+  beans: number;
+  status: 'pending' | 'approved' | 'refunded';
+}
+
+interface NishOfferItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  active: boolean;
+}
+
+const NISH_INITIAL_VOUCHERS: NishVoucherItem[] = [
+  { id: 'v1', customer: 'Alex M.', reward: 'Free Flat White', beans: 10, status: 'pending' },
+  { id: 'v2', customer: 'Ioana D.', reward: 'Extra Oat Shot', beans: 5, status: 'pending' },
+];
+
+const NISH_INITIAL_OFFERS: NishOfferItem[] = [
+  { id: 'o1', title: 'Ethiopia Yirgacheffe V60', subtitle: 'Seasonal micro-lot · +2 Bonus Beans', active: true },
+  { id: 'o2', title: 'Morning Double Espresso', subtitle: '08:00–10:30 · 2× Beans', active: true },
+  { id: 'o3', title: 'Weekend Oat Milk Upgrade', subtitle: 'Complimentary dairy-free swap', active: false },
+];
+
+const NISH_TOP_DRINKS = [
+  { name: 'Flat White cu Ovăz', category: 'Espresso & Lapte', share: 42 },
+  { name: 'Cappuccino', category: 'Espresso & Lapte', share: 28 },
+  { name: 'V60 Filter', category: 'Filter / Pour-Over', share: 18 },
+];
+
 function NishInteractivePreview() {
+  const [mode, setMode] = useState<'mobile' | 'admin'>('mobile');
+  const [adminTab, setAdminTab] = useState<'overview' | 'vouchers' | 'offers'>('overview');
   const [beans, setBeans] = useState(7);
+  const [scansCount, setScansCount] = useState(312);
+  const [vouchers, setVouchers] = useState<NishVoucherItem[]>(NISH_INITIAL_VOUCHERS);
+  const [offers, setOffers] = useState<NishOfferItem[]>(NISH_INITIAL_OFFERS);
   const maxBeans = 15;
 
   const nextMilestone = NISH_MILESTONES.find((m) => m.beans > beans) ?? NISH_MILESTONES[3];
+  const pendingCount = vouchers.filter((v) => v.status === 'pending').length;
+  const activeBeansTotal = 1420 + (beans - 7);
 
   const handleScan = () => {
     setBeans((prev) => (prev >= maxBeans ? maxBeans : prev + 1));
+    setScansCount((prev) => prev + 1);
+  };
+
+  const handleVoucherAction = (id: string, status: 'approved' | 'refunded') => {
+    setVouchers((prev) => prev.map((v) => (v.id === id ? { ...v, status } : v)));
+  };
+
+  const handleResetVouchers = () => {
+    setVouchers(NISH_INITIAL_VOUCHERS);
+  };
+
+  const handleToggleOffer = (id: string) => {
+    setOffers((prev) => prev.map((o) => (o.id === id ? { ...o, active: !o.active } : o)));
   };
 
   return (
     <div className="flex h-full flex-col gap-4 rounded-xl border border-white/10 bg-[#07080A] p-4 sm:p-5">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#769672]" aria-hidden="true" />
-          <span className="font-mono text-xs text-[#F5F6F8]">Nish Cafe · Loyalty Pass</span>
+          <span className="font-mono text-xs text-[#F5F6F8]">Nish Cafe · App &amp; Control Hub</span>
         </div>
-        <span className="font-mono text-xs text-[#E8DFCA]">{beans} BEANS</span>
+        <div className="inline-flex rounded-full border border-white/10 bg-[#0F1216] p-1">
+          <button
+            type="button"
+            onClick={() => setMode('mobile')}
+            className={`min-h-[36px] rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+              mode === 'mobile'
+                ? 'bg-[#233122] text-[#E8DFCA]'
+                : 'text-[#98A1B2] hover:text-[#F5F6F8]'
+            }`}
+          >
+            Mobile App
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('admin')}
+            className={`min-h-[36px] rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+              mode === 'admin'
+                ? 'bg-[#233122] text-[#E8DFCA]'
+                : 'text-[#98A1B2] hover:text-[#F5F6F8]'
+            }`}
+          >
+            Admin Panel
+          </button>
+        </div>
       </div>
 
-      <PhoneFrame className="bg-[#F4EFE4] text-[#1C271B]">
-        {/* Crisp white Nish AppBar */}
-        <div className="flex items-center justify-between border-b border-[#C8BFAB]/60 bg-white px-4 py-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#233122] text-[#E8DFCA]">
-              <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
-            </div>
-            <div>
-              <div className="text-xs font-extrabold text-[#1C271B]">Nish Cafe</div>
-              <div className="text-[9px] text-[#4E5D4C]">Str. Horea 1 · Cluj-Napoca</div>
-            </div>
-          </div>
-          <QrCode className="h-4 w-4 text-[#233122]" aria-hidden="true" />
-        </div>
-
-        <div className="space-y-3 p-3.5">
-          {/* Greeting + favorite drink pill */}
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-[10px] text-[#4E5D4C]">Bună dimineața,</div>
-              <div className="text-sm font-bold text-[#1C271B]">Alex</div>
-            </div>
-            <span className="rounded-full border border-[#C8BFAB] bg-[#FAF7F0] px-2.5 py-1 text-[10px] font-semibold text-[#233122]">
-              Flat White · Oat
-            </span>
-          </div>
-
-          {/* Authentic Cardul Nish Pass */}
-          <div className="rounded-2xl bg-gradient-to-br from-[#2F3E2D] to-[#1D281C] p-3.5 text-[#F4EFE4] shadow-md">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold tracking-wider text-[#E8DFCA]">
-                CARDUL NISH
-              </span>
-              <span className="font-mono text-xs font-bold text-[#E8DFCA]">
-                {beans} / {maxBeans} boabe
-              </span>
-            </div>
-
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
-              <motion.div
-                className="h-full w-full origin-left bg-[#E8DFCA]"
-                animate={{ scaleX: beans / maxBeans }}
-                transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              />
-            </div>
-
-            <div className="mt-2 text-[11px] text-[#E8DFCA]/90">
-              {beans >= maxBeans
-                ? 'Artisan Pastry unlocked at counter!'
-                : `Următorul prag (${nextMilestone.beans}): ${nextMilestone.reward}`}
-            </div>
-          </div>
-
-          {/* Stepped Bean Milestone Pills */}
-          <div className="grid grid-cols-4 gap-1.5">
-            {NISH_MILESTONES.map((m) => {
-              const unlocked = beans >= m.beans;
-              return (
-                <div
-                  key={m.beans}
-                  className={`flex flex-col items-center rounded-xl border py-1.5 text-center transition-colors ${
-                    unlocked
-                      ? 'border-[#3B6E38] bg-[#3B6E38] text-white'
-                      : 'border-[#C8BFAB] bg-[#FAF7F0] text-[#4E5D4C]'
-                  }`}
-                >
-                  <span className="text-xs font-extrabold">{m.beans}</span>
-                  <span className="text-[9px] opacity-90">{unlocked ? 'Deblocat' : 'boabe'}</span>
+      <AnimatePresence mode="wait">
+        {mode === 'mobile' ? (
+          <motion.div
+            key="nish-mobile"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+            className="flex flex-1 items-center justify-center"
+          >
+            <PhoneFrame className="bg-[#F4EFE4] text-[#1C271B]">
+              {/* Crisp white Nish AppBar */}
+              <div className="flex items-center justify-between border-b border-[#C8BFAB]/60 bg-white px-4 py-2.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#233122] text-[#E8DFCA]">
+                    <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-[#1C271B]">Nish Cafe</div>
+                    <div className="text-[9px] text-[#4E5D4C]">Str. Horea 1 · Cluj-Napoca</div>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+                <span className="font-mono text-[10px] font-bold text-[#233122]">
+                  {beans} BEANS
+                </span>
+              </div>
 
-          {/* Action Row */}
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => setBeans(4)}
-              aria-label="Reset Nish beans"
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#C8BFAB] bg-[#FAF7F0] px-3 text-[11px] font-medium text-[#4E5D4C] hover:text-[#1C271B] cursor-pointer"
-            >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>Reset</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleScan}
-              disabled={beans >= maxBeans}
-              className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#435B40] px-3 text-[11px] font-bold text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
-            >
-              <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{beans >= maxBeans ? 'Prag Maxim Atins' : 'Scanează în cafenea (+1)'}</span>
-            </button>
-          </div>
-        </div>
-      </PhoneFrame>
+              <div className="space-y-3 p-3.5">
+                {/* Greeting + favorite drink pill */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] text-[#4E5D4C]">Bună dimineața,</div>
+                    <div className="text-sm font-bold text-[#1C271B]">Alex</div>
+                  </div>
+                  <span className="rounded-full border border-[#C8BFAB] bg-[#FAF7F0] px-2.5 py-1 text-[10px] font-semibold text-[#233122]">
+                    Flat White · Oat
+                  </span>
+                </div>
+
+                {/* Authentic Cardul Nish Pass */}
+                <div className="rounded-2xl bg-gradient-to-br from-[#2F3E2D] to-[#1D281C] p-3.5 text-[#F4EFE4] shadow-md">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold tracking-wider text-[#E8DFCA]">
+                      CARDUL NISH
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#E8DFCA]">
+                      {beans} / {maxBeans} boabe
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
+                    <motion.div
+                      className="h-full w-full origin-left bg-[#E8DFCA]"
+                      animate={{ scaleX: beans / maxBeans }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    />
+                  </div>
+
+                  <div className="mt-2 text-[11px] text-[#E8DFCA]/90">
+                    {beans >= maxBeans
+                      ? 'Artisan Pastry unlocked at counter!'
+                      : `Următorul prag (${nextMilestone.beans}): ${nextMilestone.reward}`}
+                  </div>
+                </div>
+
+                {/* Stepped Bean Milestone Pills */}
+                <div className="grid grid-cols-4 gap-1.5">
+                  {NISH_MILESTONES.map((m) => {
+                    const unlocked = beans >= m.beans;
+                    return (
+                      <div
+                        key={m.beans}
+                        className={`flex flex-col items-center rounded-xl border py-1.5 text-center transition-colors ${
+                          unlocked
+                            ? 'border-[#3B6E38] bg-[#3B6E38] text-white'
+                            : 'border-[#C8BFAB] bg-[#FAF7F0] text-[#4E5D4C]'
+                        }`}
+                      >
+                        <span className="text-xs font-extrabold">{m.beans}</span>
+                        <span className="text-[9px] opacity-90">{unlocked ? 'Deblocat' : 'boabe'}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Action Row */}
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setBeans(4)}
+                    aria-label="Reset Nish beans"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#C8BFAB] bg-[#FAF7F0] px-3 text-[11px] font-medium text-[#4E5D4C] hover:text-[#1C271B] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleScan}
+                    disabled={beans >= maxBeans}
+                    className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#435B40] px-3 text-[11px] font-bold text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                  >
+                    <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{beans >= maxBeans ? 'Prag Maxim Atins' : 'Scanează în cafenea (+1)'}</span>
+                  </button>
+                </div>
+              </div>
+            </PhoneFrame>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="nish-admin"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+            className="flex flex-1 flex-col overflow-hidden rounded-xl border border-[#C8BFAB]/50 bg-[#F4EFE4] text-[#1C271B] shadow-xl"
+          >
+            {/* Authentic Nish Control Hub Espresso Header */}
+            <div className="bg-[#233122] px-3.5 pt-3 text-[#E8DFCA]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#435B40]/60 text-[#E8DFCA]">
+                    <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-black tracking-[0.09em] text-[#E8DFCA]">
+                        NISH CONTROL HUB
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded bg-[#3B6E38]/25 px-1.5 py-0.5 text-[8px] font-extrabold text-[#8BE386] ring-1 ring-[#3B6E38]/60">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
+                        ONLINE
+                      </span>
+                    </div>
+                    <div className="text-[9px] text-[#E8DFCA]/70">
+                      Str. Horea 1 · {scansCount} scans synced
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleScan}
+                  disabled={beans >= maxBeans}
+                  className="inline-flex min-h-[30px] items-center gap-1 rounded-lg bg-[#435B40] px-2.5 text-[10px] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                >
+                  <QrCode className="h-3 w-3" aria-hidden="true" />
+                  <span>{beans >= maxBeans ? 'Maxed' : 'Barista QR (+1)'}</span>
+                </button>
+              </div>
+
+              {/* Admin Tab Strip */}
+              <div className="flex items-center gap-1 border-t border-white/10 pt-1 text-[11px] font-bold">
+                {(
+                  [
+                    { id: 'overview', label: 'Overview' },
+                    { id: 'vouchers', label: `Vouchers (${pendingCount})` },
+                    { id: 'offers', label: `Offers (${offers.filter((o) => o.active).length})` },
+                  ] as const
+                ).map((tab) => {
+                  const active = adminTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setAdminTab(tab.id)}
+                      className={`relative px-2.5 py-2 transition-colors cursor-pointer ${
+                        active ? 'text-[#E8DFCA]' : 'text-[#E8DFCA]/60 hover:text-[#E8DFCA]/90'
+                      }`}
+                    >
+                      <span>{tab.label}</span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-1.5 bottom-0 h-0.5 rounded-full bg-[#769672]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Admin Body Surface */}
+            <div className="flex-1 p-3.5">
+              <AnimatePresence mode="wait">
+                {adminTab === 'overview' && (
+                  <motion.div
+                    key="nish-admin-overview"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="space-y-3"
+                  >
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      <div className="rounded-xl border border-[#C8BFAB] bg-white p-2.5">
+                        <div className="text-[9px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                          Customers
+                        </div>
+                        <div className="mt-0.5 text-base font-extrabold text-[#1C271B]">184</div>
+                      </div>
+                      <div className="rounded-xl border border-[#C8BFAB] bg-white p-2.5">
+                        <div className="text-[9px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                          Active Beans
+                        </div>
+                        <div className="mt-0.5 text-base font-extrabold text-[#233122]">
+                          {activeBeansTotal}
+                        </div>
+                      </div>
+                      <div className="col-span-2 rounded-xl border border-[#C8BFAB] bg-white p-2.5 sm:col-span-1">
+                        <div className="text-[9px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                          Pending Vouchers
+                        </div>
+                        <div className="mt-0.5 text-base font-extrabold text-[#3B6E38]">
+                          {pendingCount}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#C8BFAB] bg-white p-3">
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                          Top Drinks · Share
+                        </span>
+                        <span className="rounded-full bg-[#FAF7F0] px-2 py-0.5 text-[9px] font-semibold text-[#233122] ring-1 ring-[#C8BFAB]">
+                          {scansCount} scans
+                        </span>
+                      </div>
+                      <div className="space-y-2">
+                        {NISH_TOP_DRINKS.map((drink) => (
+                          <div key={drink.name} className="space-y-1">
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="font-bold text-[#1C271B]">{drink.name}</span>
+                              <span className="font-mono text-[10px] font-semibold text-[#4E5D4C]">
+                                {drink.share}%
+                              </span>
+                            </div>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8DFCA]">
+                              <div
+                                className="h-full rounded-full bg-[#233122]"
+                                style={{ width: `${drink.share}%` }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {adminTab === 'vouchers' && (
+                  <motion.div
+                    key="nish-admin-vouchers"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                        Escrow Redemption Queue
+                      </span>
+                      {vouchers.some((v) => v.status !== 'pending') && (
+                        <button
+                          type="button"
+                          onClick={handleResetVouchers}
+                          className="inline-flex items-center gap-1 rounded-md border border-[#C8BFAB] bg-[#FAF7F0] px-2 py-1 text-[10px] font-semibold text-[#4E5D4C] hover:text-[#1C271B] cursor-pointer"
+                        >
+                          <RotateCcw className="h-2.5 w-2.5" aria-hidden="true" />
+                          <span>Reset Queue</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      {vouchers.map((voucher) => (
+                        <div
+                          key={voucher.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C8BFAB] bg-white p-2.5"
+                        >
+                          <div>
+                            <div className="text-xs font-extrabold text-[#1C271B]">
+                              {voucher.customer} · {voucher.reward}
+                            </div>
+                            <div className="font-mono text-[10px] text-[#4E5D4C]">
+                              {voucher.beans} beans escrow
+                            </div>
+                          </div>
+
+                          {voucher.status === 'pending' ? (
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleVoucherAction(voucher.id, 'refunded')}
+                                className="min-h-[28px] rounded-lg border border-[#C8BFAB] bg-[#FAF7F0] px-2.5 text-[10px] font-bold text-[#4E5D4C] hover:bg-[#E8DFCA] cursor-pointer"
+                              >
+                                Refund
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleVoucherAction(voucher.id, 'approved')}
+                                className="inline-flex min-h-[28px] items-center gap-1 rounded-lg bg-[#3B6E38] px-2.5 text-[10px] font-bold text-white hover:opacity-90 cursor-pointer"
+                              >
+                                <Check className="h-3 w-3" aria-hidden="true" />
+                                <span>Approve</span>
+                              </button>
+                            </div>
+                          ) : (
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                                voucher.status === 'approved'
+                                  ? 'bg-[#3B6E38]/15 text-[#3B6E38]'
+                                  : 'bg-[#C8BFAB]/40 text-[#4E5D4C]'
+                              }`}
+                            >
+                              {voucher.status}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {adminTab === 'offers' && (
+                  <motion.div
+                    key="nish-admin-offers"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="space-y-2"
+                  >
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4E5D4C]">
+                      Seasonal Offers · Live Control
+                    </div>
+                    {offers.map((offer) => (
+                      <div
+                        key={offer.id}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#C8BFAB] bg-white p-2.5"
+                      >
+                        <div>
+                          <div className="text-xs font-extrabold text-[#1C271B]">
+                            {offer.title}
+                          </div>
+                          <div className="text-[10px] text-[#4E5D4C]">{offer.subtitle}</div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleOffer(offer.id)}
+                          aria-pressed={offer.active}
+                          className={`inline-flex min-h-[28px] items-center gap-1.5 rounded-full px-2.5 text-[10px] font-bold transition-colors cursor-pointer ${
+                            offer.active
+                              ? 'bg-[#3B6E38] text-white'
+                              : 'border border-[#C8BFAB] bg-[#FAF7F0] text-[#4E5D4C]'
+                          }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              offer.active ? 'bg-white' : 'bg-[#8B9B88]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{offer.active ? 'Live' : 'Paused'}</span>
+                        </button>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1033,7 +1393,13 @@ function CaloraInteractivePreview() {
   );
 }
 
-export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsShowcaseProps) {
+export function ProjectsShowcase({
+  activeProjectId,
+  onSelectProject,
+  onOpenCaseStudy,
+}: ProjectsShowcaseProps) {
+  const { lang, t } = useLanguage();
+
   const handleJump = (id: ProjectItem['id']) => {
     onSelectProject(id);
     const target = document.getElementById(`project-${id}`);
@@ -1048,16 +1414,19 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-              — 01 / Selected Work
+              — 01 / {t('Selected Work', 'Proiecte Selectate')}
             </span>
             <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl lg:text-5xl">
-              Production systems,{' '}
+              {t('Production systems,', 'Sisteme în producție,')}{' '}
               <span className="bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] bg-clip-text text-transparent">
-                not slide decks.
+                {t('not slide decks.', 'nu doar prezentări.')}
               </span>
             </h2>
             <p className="mt-3 text-base text-[#98A1B2]">
-              Three flagship platforms—from engineering constraint to live interactive product.
+              {t(
+                'Three flagship platforms—from engineering constraint to live interactive product.',
+                'Trei platforme reale — de la constrângerea tehnică până la produsul interactiv.'
+              )}
             </p>
           </div>
 
@@ -1095,6 +1464,7 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
         <div className="mt-12 space-y-8 lg:space-y-12">
           {PROJECTS.map((project, index) => {
             const mediaFirst = index % 2 === 1;
+            const modules = lang === 'ro' ? project.modulesRo : project.modules;
             return (
               <article
                 key={project.id}
@@ -1126,40 +1496,42 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#070A0F] px-3 py-1 font-mono text-[11px] font-medium text-[#38BDF8]">
-                          // {project.category}
+                          // {lang === 'ro' ? project.categoryRo : project.category}
                         </span>
-                        <span className="font-mono text-xs text-[#98A1B2]">{project.location}</span>
+                        <span className="font-mono text-xs text-[#98A1B2]">
+                          {lang === 'ro' ? project.locationRo : project.location}
+                        </span>
                       </div>
 
                       <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8]">
                         {project.name}
                       </h3>
                       <p className="mt-1 font-mono text-xs font-medium text-[#38BDF8]">
-                        {project.scope}
+                        {lang === 'ro' ? project.scopeRo : project.scope}
                       </p>
 
                       {/* Structured Challenge / Engineering rows */}
                       <div className="mt-4 space-y-2.5 border-y border-white/10 py-4 text-sm leading-relaxed text-[#98A1B2]">
                         <div>
                           <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
-                            challenge
+                            {t('challenge', 'provocare')}
                           </span>
-                          <span>{project.challenge}</span>
+                          <span>{lang === 'ro' ? project.challengeRo : project.challenge}</span>
                         </div>
                         <div>
                           <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F5F6F8]">
-                            engineering
+                            {t('engineering', 'inginerie')}
                           </span>
-                          <span>{project.engineering}</span>
+                          <span>{lang === 'ro' ? project.engineeringRo : project.engineering}</span>
                         </div>
                       </div>
 
                       <div className="mt-4">
                         <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#647084]">
-                          Shipped Modules
+                          {t('Shipped Modules', 'Module Livrate')}
                         </div>
                         <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                          {project.modules.map((mod) => (
+                          {modules.map((mod) => (
                             <div
                               key={mod}
                               className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#070A0F]/85 px-3 py-1.5 text-xs font-medium text-[#E5E7EB]"
@@ -1176,7 +1548,7 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                       </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <div className="mt-5 space-y-3 pt-2">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => {
                           const iconRef = TECH_ICON_MAP[tech];
@@ -1200,17 +1572,42 @@ export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsS
                           );
                         })}
                       </div>
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 font-mono text-xs font-semibold text-[#041019] transition-colors hover:bg-[#7DD3FC]"
+
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => onOpenCaseStudy(project.id)}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#0E1826] px-4 font-mono text-xs font-semibold text-[#38BDF8] transition-colors hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#041019] cursor-pointer"
                         >
-                          <span>GitHub Repository</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
+                          <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t('Technical Breakdown', 'Detalii Tehnice')}</span>
+                        </button>
+
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/15 bg-[#070A0F] px-3.5 font-mono text-xs font-medium text-[#F5F6F8] transition-colors hover:border-white/30 hover:text-[#38BDF8]"
+                          >
+                            <Globe className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                            <span>{t('Live Site', 'Site Live')}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#38BDF8] px-4 font-mono text-xs font-semibold text-[#041019] transition-colors hover:bg-[#7DD3FC]"
+                          >
+                            <span>GitHub Repository</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
 

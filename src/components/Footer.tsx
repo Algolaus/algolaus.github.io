@@ -1,8 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { AlgolausMark } from './AlgolausMark';
+import { useLanguage } from '../context/LanguageContext';
 import { FOUNDERS, STUDIO } from '../data/studio';
+import { useClujClock } from '../utils/useClujClock';
 
 export function Footer() {
+  const { lang, t } = useLanguage();
+  const clujTime = useClujClock();
+
   return (
     <footer className="border-t border-white/10 bg-[#06080B] py-12">
       <div className="studio-container flex flex-col justify-between gap-8 md:flex-row md:items-center">
@@ -13,26 +18,33 @@ export function Footer() {
               {STUDIO.name}
             </div>
             <p className="mt-0.5 text-xs text-[#98A1B2]">
-              {STUDIO.location} · Mobile, Loyalty &amp; Web Engineering
+              {STUDIO.location} · {clujTime} EET ·{' '}
+              {lang === 'ro' ? STUDIO.availabilityRo : STUDIO.availabilityEn}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#98A1B2]">
           <a href="#projects" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Work
+            {t('Work', 'Proiecte')}
           </a>
           <a href="#process" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Process
+            {t('Process', 'Proces')}
           </a>
           <a href="#architecture" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Architecture
+            {t('Architecture', 'Arhitectură')}
           </a>
           <a href="#capabilities" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
             Stack
           </a>
           <a href="#studio" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Founders
+            {t('Founders', 'Fondatori')}
+          </a>
+          <a
+            href={`mailto:${STUDIO.email}`}
+            className="min-h-[44px] inline-flex items-center font-mono text-xs text-[#F5F6F8] hover:text-[#38BDF8]"
+          >
+            {STUDIO.email}
           </a>
           <a
             href={STUDIO.githubOrgUrl}
@@ -48,8 +60,14 @@ export function Footer() {
 
       <div className="studio-container mt-8 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#647084] sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>© 2026 Algolaus. Built in Cluj-Napoca.</span>
-          <span className="text-[#4B5563]">· Product names and logos are trademarks of their owners.</span>
+          <span>© 2026 Algolaus. {t('Built in Cluj-Napoca.', 'Construit în Cluj-Napoca.')}</span>
+          <span className="text-[#4B5563]">
+            ·{' '}
+            {t(
+              'Product names and logos are trademarks of their owners.',
+              'Numele produselor și logo-urile aparțin deținătorilor respectivi.'
+            )}
+          </span>
         </div>
         <div className="flex items-center gap-4">
           {FOUNDERS.map((f) => (

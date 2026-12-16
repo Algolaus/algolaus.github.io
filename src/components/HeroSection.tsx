@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { HeroInteractiveStage } from './HeroInteractiveStage';
 import { HeroShaderCanvas } from './HeroShaderCanvas';
 import { MagneticButton } from './MagneticButton';
 import { STUDIO, type ProjectItem } from '../data/studio';
+import { useClujClock } from '../utils/useClujClock';
 
 interface HeroSectionProps {
   activeProjectId: ProjectItem['id'];
@@ -14,6 +16,8 @@ interface HeroSectionProps {
 export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionProps) {
   const [shaderPaused, setShaderPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { lang, t } = useLanguage();
+  const clujTime = useClujClock();
 
   const handleJumpToProject = (id: ProjectItem['id']) => {
     onSelectProject(id);
@@ -53,7 +57,7 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#4ADE80]" />
             </span>
             <span className="font-mono text-xs tracking-wide text-[#F5F6F8]">
-              {STUDIO.location} · Software Engineering Studio
+              Cluj-Napoca · {clujTime} EET · {lang === 'ro' ? STUDIO.availabilityRo : STUDIO.availabilityEn}
             </span>
           </motion.div>
 
@@ -64,7 +68,7 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
               transition={{ duration: 0.45, delay: 0.05, ease: [0.2, 0, 0, 1] }}
               className="block"
             >
-              We build mobile apps,
+              {t('We build mobile apps,', 'Construim aplicații mobile,')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -72,7 +76,7 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
               transition={{ duration: 0.45, delay: 0.13, ease: [0.2, 0, 0, 1] }}
               className="block bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] bg-clip-text text-transparent"
             >
-              loyalty ecosystems,
+              {t('loyalty ecosystems,', 'ecosisteme de loialitate,')}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -80,7 +84,7 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
               transition={{ duration: 0.45, delay: 0.21, ease: [0.2, 0, 0, 1] }}
               className="block"
             >
-              and web platforms.
+              {t('and web platforms.', 'și platforme web.')}
             </motion.span>
           </h1>
 
@@ -90,11 +94,22 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
             transition={{ duration: 0.4, delay: 0.28, ease: [0.2, 0, 0, 1] }}
             className="mt-6 max-w-xl text-base leading-relaxed text-[#98A1B2] sm:text-lg"
           >
-            Algolaus is a two-founder engineering studio shipping production{' '}
-            <span className="text-[#F5F6F8]">Flutter</span> apps, realtime{' '}
-            <span className="text-[#F5F6F8]">cloud</span> backends,{' '}
-            <span className="text-[#F5F6F8]">React</span> admin consoles, and{' '}
-            <span className="text-[#F5F6F8]">custom web platforms</span> end to end.
+            {lang === 'ro' ? (
+              <>
+                Algolaus este studioul de inginerie al lui Mark și Erik — livrăm cap-coadă
+                aplicații <span className="text-[#F5F6F8]">Flutter</span> &amp; SwiftUI,
+                backend-uri <span className="text-[#F5F6F8]">cloud</span> live, console{' '}
+                <span className="text-[#F5F6F8]">React</span> și platforme web rapide.
+              </>
+            ) : (
+              <>
+                Algolaus is a two-founder engineering studio shipping production{' '}
+                <span className="text-[#F5F6F8]">Flutter</span> apps, realtime{' '}
+                <span className="text-[#F5F6F8]">cloud</span> backends,{' '}
+                <span className="text-[#F5F6F8]">React</span> admin consoles, and{' '}
+                <span className="text-[#F5F6F8]">custom web platforms</span> end to end.
+              </>
+            )}
           </motion.p>
 
           <motion.div
@@ -104,11 +119,11 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <MagneticButton href="#projects" variant="primary">
-              <span>Explore our work</span>
+              <span>{t('Explore our work', 'Vezi proiectele')}</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
             <MagneticButton href={STUDIO.githubOrgUrl} variant="secondary" external>
-              <span>GitHub Organization</span>
+              <span>{t('GitHub Organization', 'Organizație GitHub')}</span>
               <ArrowUpRight className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
             </MagneticButton>
           </motion.div>
@@ -121,21 +136,27 @@ export function HeroSection({ activeProjectId, onSelectProject }: HeroSectionPro
             className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6"
           >
             <div>
-              <div className="font-mono text-xs text-[#98A1B2]">SHIPPED SYSTEMS</div>
+              <div className="font-mono text-xs text-[#98A1B2]">
+                {t('SHIPPED SYSTEMS', 'SISTEME LIVRATE')}
+              </div>
               <div className="mt-1 font-[family-name:var(--font-heading)] text-lg font-bold text-[#F5F6F8]">
-                3 Products
+                {t('3 Products', '3 Produse')}
               </div>
             </div>
             <div>
-              <div className="font-mono text-xs text-[#98A1B2]">CORE STACK</div>
+              <div className="font-mono text-xs text-[#98A1B2]">
+                {t('CORE STACK', 'TEHNOLOGII')}
+              </div>
               <div className="mt-1 font-[family-name:var(--font-heading)] text-lg font-bold text-[#F5F6F8]">
                 Flutter · Swift · React
               </div>
             </div>
             <div>
-              <div className="font-mono text-xs text-[#98A1B2]">OWNERSHIP</div>
+              <div className="font-mono text-xs text-[#98A1B2]">
+                {t('OWNERSHIP', 'IMPLICARE')}
+              </div>
               <div className="mt-1 font-[family-name:var(--font-heading)] text-lg font-bold text-[#F5F6F8]">
-                2 Co-Founders
+                {t('2 Co-Founders', '2 Co-Fondatori')}
               </div>
             </div>
           </motion.div>
