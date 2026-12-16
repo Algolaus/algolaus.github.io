@@ -270,7 +270,7 @@ export function CommandPalette({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={t('Command palette', 'Paletă comenzi')}
+          aria-label={t('Search', 'Căutare')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -303,7 +303,7 @@ export function CommandPalette({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={t('Close command palette', 'Închide paleta')}
+                aria-label={t('Close search', 'Închide căutarea')}
                 className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-[#98A1B2] hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -314,7 +314,7 @@ export function CommandPalette({
             <div className="max-h-[360px] overflow-y-auto p-2">
               {filtered.length === 0 ? (
                 <div className="px-4 py-8 text-center font-mono text-xs text-[#647084]">
-                  {t('No matching studio commands.', 'Nicio comandă găsită.')}
+                  {t('No matching results.', 'Niciun rezultat găsit.')}
                 </div>
               ) : (
                 filtered.map((action, idx) => {

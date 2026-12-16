@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Command, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import { AlgolausMark } from './AlgolausMark';
 import { useLanguage } from '../context/LanguageContext';
 import { STUDIO } from '../data/studio';
@@ -63,15 +63,15 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Linear-style Command Palette trigger */}
+          {/* Search launcher */}
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            aria-label={t('Open command palette (Command+K)', 'Deschide paleta de comenzi')}
-            className="hidden min-h-[38px] items-center gap-1.5 rounded-full border border-white/12 bg-[#0F1216] px-3 font-mono text-[11px] text-[#98A1B2] transition-colors hover:border-[#38BDF8]/50 hover:text-[#F5F6F8] cursor-pointer md:inline-flex"
+            aria-label={t('Open search', 'Deschide căutarea')}
+            className="hidden min-h-[38px] items-center gap-1.5 rounded-full border border-white/12 bg-[#0F1216] px-3 text-xs font-medium text-[#98A1B2] transition-colors hover:border-[#38BDF8]/50 hover:text-[#F5F6F8] cursor-pointer md:inline-flex"
           >
-            <Command className="h-3 w-3 text-[#38BDF8]" aria-hidden="true" />
-            <span>K</span>
+            <Search className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <span>{t('Search', 'Caută')}</span>
           </button>
 
           {/* Compact EN | RO Language Toggle */}
@@ -164,10 +164,10 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                   setMenuOpen(false);
                   onOpenCommandPalette();
                 }}
-                className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-[#0F1216] px-3 text-sm font-mono text-[#98A1B2]"
+                className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg border border-white/10 bg-[#0F1216] px-3 text-sm font-medium text-[#98A1B2] hover:text-[#F5F6F8] cursor-pointer"
               >
-                <span>{t('Command Palette', 'Paletă Comenzi')}</span>
-                <span className="text-[#38BDF8]">⌘K</span>
+                <span>{t('Search', 'Caută')}</span>
+                <Search className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
               </button>
               <a
                 href="#contact"
