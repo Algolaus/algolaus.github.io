@@ -132,6 +132,68 @@
   opacity: 1;
 }
 
+/* Alternating Surface Bands */
+.band-light {
+  background-color: var(--band-alabaster);
+  color: var(--light-ink);
+}
+
+.band-stone {
+  background-color: var(--band-stone);
+  color: var(--light-ink);
+}
+
+.band-navy {
+  background: linear-gradient(180deg, var(--band-navy-top) 0%, var(--band-navy-bottom) 100%);
+  color: var(--color-ink);
+}
+
+/* Elevated Light Editorial Card with Top-Center Spotlight Glow on Hover */
+.light-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--light-surface);
+  border: 1px solid var(--light-border);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.045);
+  transition:
+    transform 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo);
+}
+
+.light-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at 50% 0%,
+    rgba(2, 132, 199, 0.11),
+    transparent 72%
+  );
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+.light-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+
+.light-card:hover::before {
+  opacity: 1;
+}
+
+/* Sticky Stacked Case-Study Deck on Desktop */
+@media (min-width: 1024px) {
+  .case-deck-card {
+    position: sticky;
+    top: calc(88px + var(--deck-index, 0) * 18px);
+  }
+}
+
 /* Link animated underline */
 .nav-link-draw {
   position: relative;
@@ -186,7 +248,8 @@
     animation: none;
   }
 
-  .spotlight-card:hover {
+  .spotlight-card:hover,
+  .light-card:hover {
     transform: none;
   }
 }

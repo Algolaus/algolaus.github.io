@@ -12,12 +12,12 @@ export function ArchitectureDiagram() {
   const animatePulses = !pulsesPaused && !prefersReducedMotion;
 
   return (
-    <section id="architecture" className="border-b border-white/10 bg-arch-grid py-20 md:py-28">
+    <section id="architecture" className="border-b border-white/10 bg-[#0A0C10] bg-arch-grid py-20 md:py-28">
       <div className="studio-container">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-              02 / System Architecture
+              — 03 / System Architecture
             </span>
             <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl">
               How every Algolaus platform connects

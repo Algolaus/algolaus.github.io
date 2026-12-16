@@ -15,16 +15,16 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
 
   const handleJumpToProject = (id: ProjectItem['id']) => {
     onSelectProject(id);
-    const el = document.getElementById('projects');
+    const el = document.getElementById(`project-${id}`) ?? document.getElementById('projects');
     if (el) {
-      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden border-b border-white/10 pt-10 pb-20 sm:py-16 md:py-24"
+      className="relative flex min-h-[calc(100svh-76px)] flex-col justify-center overflow-hidden border-b border-white/10 pt-8 pb-20 sm:pt-12 sm:pb-20 md:py-16"
     >
       {/* Interactive WebGL Topographic Light-Field */}
       <HeroShaderCanvas paused={shaderPaused} />
@@ -68,7 +68,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.13, ease: [0.2, 0, 0, 1] }}
-              className="block text-[#38BDF8]"
+              className="block bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] bg-clip-text text-transparent"
             >
               loyalty ecosystems,
             </motion.span>

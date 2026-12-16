@@ -32,16 +32,23 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28">
-      <div className="studio-container">
-        <div className="rounded-3xl border border-white/15 bg-[#0F1216] p-6 sm:p-10 lg:p-12">
+    <section id="contact" className="band-navy relative overflow-hidden border-t border-[#38BDF8]/15 py-20 md:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(56,189,248,0.14),transparent)]"
+      />
+      <div className="studio-container relative z-10">
+        <div className="rounded-3xl border border-white/15 bg-[#0A111D]/85 p-6 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-                05 / Start a Project
+                — 06 / Start a Project
               </span>
               <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl">
-                Need a mobile app or loyalty platform built right?
+                Ready to build something that{' '}
+                <span className="bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] bg-clip-text text-transparent">
+                  actually ships?
+                </span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#98A1B2]">
                 Select the components your product needs to assemble a structured technical brief,

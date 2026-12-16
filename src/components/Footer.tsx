@@ -4,7 +4,7 @@ import { FOUNDERS, STUDIO } from '../data/studio';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#07080A] py-12">
+    <footer className="border-t border-white/10 bg-[#06080B] py-12">
       <div className="studio-container flex flex-col justify-between gap-8 md:flex-row md:items-center">
         <div className="flex items-start gap-3.5">
           <AlgolausMark size={36} />
@@ -20,16 +20,19 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#98A1B2]">
           <a href="#projects" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Projects
+            Work
+          </a>
+          <a href="#process" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
+            Process
           </a>
           <a href="#architecture" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
             Architecture
           </a>
           <a href="#capabilities" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Capabilities
+            Stack
           </a>
           <a href="#studio" className="min-h-[44px] inline-flex items-center hover:text-[#F5F6F8]">
-            Studio
+            Founders
           </a>
           <a
             href={STUDIO.githubOrgUrl}

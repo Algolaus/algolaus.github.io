@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -22,7 +22,6 @@ import {
   Users,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/studio';
-import { SpotlightCard } from './SpotlightCard';
 
 interface ProjectsShowcaseProps {
   activeProjectId: ProjectItem['id'];
@@ -456,12 +455,12 @@ function ReshapeInteractivePreview() {
 
             {/* Sidebar + Workspace */}
             <div className="grid flex-1 grid-cols-12">
-              <aside className="col-span-4 bg-[#002D18] p-3 text-[#E5DDD4] sm:col-span-3">
-                <div className="mb-3 flex items-center gap-1.5 font-extrabold tracking-[0.14em] text-[10px]">
+              <aside className="col-span-12 bg-[#002D18] p-3 text-[#E5DDD4] sm:col-span-3">
+                <div className="mb-2 flex items-center gap-1.5 font-extrabold tracking-[0.14em] text-[10px] sm:mb-3">
                   <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>RESHAPE</span>
                 </div>
-                <div className="space-y-1 text-[11px]">
+                <div className="flex flex-wrap gap-1 text-[11px] sm:block sm:space-y-1">
                   {['Dashboard', 'Reception', 'Members', 'Classes', 'Wellness', 'Promos'].map(
                     (nav, idx) => (
                       <div
@@ -477,7 +476,7 @@ function ReshapeInteractivePreview() {
                 </div>
               </aside>
 
-              <div className="col-span-8 space-y-3 p-3.5 sm:col-span-9">
+              <div className="col-span-12 space-y-3 p-3.5 sm:col-span-9">
                 <div>
                   <div className="font-mono text-[9px] tracking-[0.16em] text-[#526058]">
                     RESHAPE CLUJ-NAPOCA · TELEMETRY
@@ -1035,178 +1034,174 @@ function CaloraInteractivePreview() {
 }
 
 export function ProjectsShowcase({ activeProjectId, onSelectProject }: ProjectsShowcaseProps) {
-  const activeProject = PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
+  const handleJump = (id: ProjectItem['id']) => {
+    onSelectProject(id);
+    const target = document.getElementById(`project-${id}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <section id="projects" className="border-b border-white/10 py-20 md:py-28">
+    <section id="projects" className="band-light border-b border-[#E2DFD7] py-20 md:py-28">
       <div className="studio-container">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
-              01 / Selected Work
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0284C7]">
+              — 01 / Selected Work
             </span>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#F5F6F8] sm:text-4xl">
-              Production systems shipped by Algolaus
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#111418] sm:text-4xl lg:text-5xl">
+              Production systems,{' '}
+              <span className="text-[#0284C7]">not slide decks.</span>
             </h2>
+            <p className="mt-3 text-base text-[#4B5563]">
+              Three flagship platforms—from engineering constraint to live interactive product.
+            </p>
           </div>
 
-          {/* Spring Tab Switcher */}
+          {/* Quick Jump Anchor Pills */}
           <div
-            role="tablist"
-            aria-label="Select project showcase"
-            className="inline-flex flex-wrap gap-1.5 rounded-full border border-white/10 bg-[#0F1216] p-1.5"
+            aria-label="Jump to shipped project"
+            className="inline-flex flex-wrap gap-1.5 rounded-full border border-[#DDD9CF] bg-white p-1.5 shadow-xs"
           >
             {PROJECTS.map((project) => {
-              const selected = project.id === activeProject.id;
+              const selected = project.id === activeProjectId;
               return (
                 <button
                   key={project.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => onSelectProject(project.id)}
-                  className={`relative min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
-                    selected ? 'text-[#041019]' : 'text-[#98A1B2] hover:text-[#F5F6F8]'
+                  onClick={() => handleJump(project.id)}
+                  className={`inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
+                    selected
+                      ? 'bg-[#111418] text-white'
+                      : 'text-[#4B5563] hover:bg-[#F5F4F0] hover:text-[#111418]'
                   }`}
                 >
-                  {selected && (
-                    <motion.span
-                      layoutId="active-project-tab"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#38BDF8]"
-                    />
-                  )}
-                  <span className="relative z-10">{project.name}</span>
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: project.accentHex }}
+                    aria-hidden="true"
+                  />
+                  <span>{project.name}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Active Project Deep-Dive Card + Interactive Sandbox */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeProject.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
-            className="mt-10"
-          >
-            <SpotlightCard className="p-6 sm:p-8">
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-                {/* Project Narrative & Module Breakdown */}
-                <div className="flex flex-col justify-between lg:col-span-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161B22] px-3 py-1 font-mono text-xs text-[#F5F6F8]"
-                      >
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: activeProject.accentHex }}
-                          aria-hidden="true"
-                        />
-                        {activeProject.category}
-                      </span>
-                      <span className="font-mono text-xs text-[#98A1B2]">
-                        {activeProject.location}
-                      </span>
+        {/* Sticky Stacked Case-Study Deck with Alternating Columns */}
+        <div className="mt-12 space-y-8 lg:space-y-12">
+          {PROJECTS.map((project, index) => {
+            const mediaFirst = index % 2 === 1;
+            return (
+              <article
+                key={project.id}
+                id={`project-${project.id}`}
+                style={{ '--deck-index': index } as CSSProperties}
+                className="case-deck-card overflow-hidden rounded-3xl border border-[#DDD9CF] bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-7 lg:p-8"
+              >
+                {/* Top hairline project accent bar */}
+                <div
+                  aria-hidden="true"
+                  className="mb-6 h-1 w-16 rounded-full"
+                  style={{ backgroundColor: project.accentHex }}
+                />
+
+                <div className="grid gap-7 lg:grid-cols-12 lg:items-center">
+                  {/* Engineering Dossier Narrative */}
+                  <div
+                    className={`flex flex-col justify-between lg:col-span-6 ${
+                      mediaFirst ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-3 py-1 font-mono text-[11px] font-medium text-[#0284C7]">
+                          // {project.category}
+                        </span>
+                        <span className="font-mono text-xs text-[#6B7280]">{project.location}</span>
+                      </div>
+
+                      <h3 className="mt-4 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#111418]">
+                        {project.name}
+                      </h3>
+                      <p className="mt-1 font-mono text-xs font-medium text-[#0284C7]">
+                        {project.scope}
+                      </p>
+
+                      {/* Structured Challenge / Engineering rows */}
+                      <div className="mt-4 space-y-2.5 border-y border-[#ECEAE3] py-4 text-sm leading-relaxed text-[#4B5563]">
+                        <div>
+                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7]">
+                            challenge
+                          </span>
+                          <span>{project.challenge}</span>
+                        </div>
+                        <div>
+                          <span className="mr-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111418]">
+                            engineering
+                          </span>
+                          <span>{project.engineering}</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-4">
+                        <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+                          Shipped Modules
+                        </div>
+                        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                          {project.modules.map((mod) => (
+                            <div
+                              key={mod}
+                              className="flex items-center gap-2 rounded-lg border border-[#E5E2DA] bg-[#F7F6F2] px-3 py-1.5 text-xs font-medium text-[#111418]"
+                            >
+                              <span
+                                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: project.accentHex }}
+                                aria-hidden="true"
+                              />
+                              <span>{mod}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <h3 className="mt-5 font-[family-name:var(--font-heading)] text-3xl font-extrabold text-[#F5F6F8]">
-                      {activeProject.name}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-[#38BDF8]">{activeProject.scope}</p>
-                    <p className="mt-4 text-base leading-relaxed text-[#98A1B2]">
-                      {activeProject.summary}
-                    </p>
-
-                    <div className="mt-6">
-                      <div className="mb-2.5 font-mono text-xs uppercase tracking-wider text-[#98A1B2]">
-                        Shipped Modules
-                      </div>
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {activeProject.modules.map((mod) => (
-                          <div
-                            key={mod}
-                            className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#07080A] px-3 py-2 text-xs text-[#F5F6F8]"
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-[#E5E2DA] bg-[#F7F6F2] px-2.5 py-1 font-mono text-[11px] text-[#4B5563]"
                           >
-                            <span
-                              className="h-1.5 w-1.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: activeProject.accentHex }}
-                              aria-hidden="true"
-                            />
-                            <span>{mod}</span>
-                          </div>
+                            {tech}
+                          </span>
                         ))}
                       </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                    <div className="flex flex-wrap gap-2">
-                      {activeProject.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-white/10 bg-[#161B22] px-2.5 py-1 font-mono text-xs text-[#98A1B2]"
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#111418] px-4 font-mono text-xs font-medium text-white transition-colors hover:bg-[#0284C7]"
                         >
-                          {tech}
-                        </span>
-                      ))}
+                          <span>GitHub Repository</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
-                    {activeProject.repoUrl && (
-                      <a
-                        href={activeProject.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-[#161B22] px-3.5 font-mono text-xs text-[#F5F6F8] transition-colors hover:border-[#38BDF8]/60 hover:text-[#38BDF8]"
-                      >
-                        <span>GitHub Repository</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-                      </a>
-                    )}
+                  </div>
+
+                  {/* Interactive Product Preview Column */}
+                  <div className={`lg:col-span-6 ${mediaFirst ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="rounded-2xl bg-[#0B0E13] p-1">
+                      {project.id === 'reshape' && <ReshapeInteractivePreview />}
+                      {project.id === 'nish-cafe' && <NishInteractivePreview />}
+                      {project.id === 'calora' && <CaloraInteractivePreview />}
+                    </div>
                   </div>
                 </div>
-
-                {/* Live Interactive UI Preview */}
-                <div className="lg:col-span-6">
-                  {activeProject.id === 'reshape' && <ReshapeInteractivePreview />}
-                  {activeProject.id === 'nish-cafe' && <NishInteractivePreview />}
-                  {activeProject.id === 'calora' && <CaloraInteractivePreview />}
-                </div>
-              </div>
-            </SpotlightCard>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Overview Strip of All 3 Flagships */}
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {PROJECTS.map((project) => {
-            const isSelected = project.id === activeProject.id;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => onSelectProject(project.id)}
-                className={`rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
-                  isSelected
-                    ? 'border-[#38BDF8]/60 bg-[#161B22]'
-                    : 'border-white/10 bg-[#0F1216] hover:border-white/25 hover:bg-[#161B22]/60'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-heading)] text-base font-bold text-[#F5F6F8]">
-                    {project.name}
-                  </span>
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: project.accentHex }}
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="mt-1 text-xs text-[#98A1B2]">{project.category}</p>
-              </button>
+              </article>
             );
           })}
         </div>

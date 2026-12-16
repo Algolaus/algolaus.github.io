@@ -15,9 +15,26 @@ export interface ProjectItem {
   accentHex: string;
   scope: string;
   summary: string;
+  challenge: string;
+  engineering: string;
   modules: string[];
   stack: string[];
   repoUrl?: string;
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  summary: string;
+}
+
+export type StackCategory = 'All' | 'Mobile' | 'Web' | 'Systems & Cloud';
+
+export interface StackItem {
+  name: string;
+  category: Exclude<StackCategory, 'All'>;
+  tag: string;
+  dotHex: string;
 }
 
 export interface ArchitectureLayer {
@@ -103,6 +120,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: 'Flutter Mobile App · React 19 Admin Panel · Marketing Website',
     summary:
       'End-to-end member and club operations platform uniting dynamic QR access control, class and sauna recovery booking, a personalized goal tracker, a 10-module staff reception console, and a high-contrast web presence.',
+    challenge:
+      'Unify member turnstile QR entry, class & sauna scheduling, personal goal tracking, and a 10-module staff reception desk into one cohesive system across multiple Cluj-Napoca clubs.',
+    engineering:
+      'Shipped a cross-platform Flutter app with Warm Stone & Deep Forest tokens paired with a React 19 + TypeScript admin panel over shared realtime cloud streams and scoped role rules.',
     modules: [
       'Dynamic QR Club Pass',
       'Classes & Recovery',
@@ -122,6 +143,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: 'Customer Loyalty App · Counter QR Stamps · Bean Milestones',
     summary:
       'Customer retention app built around instant counter QR scanning, stepped bean reward milestones, seasonal micro-lots, location discovery, and staff verification tools.',
+    challenge:
+      'Replace paper coffee stamp cards with instant counter QR scans, multi-tier bean milestones (5 to 30 beans), and staff-verified reward redemptions without slowing the espresso bar.',
+    engineering:
+      'Built a Flutter loyalty pass matching Nish’s botanical green & cream aesthetic with atomic server-side stamp validation and real-time reward state updates.',
     modules: [
       'QR Stamp Scanner',
       'Stepped Bean Milestones',
@@ -141,6 +166,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: 'SwiftUI iOS App · WidgetKit & Lock Screen Capture · HealthKit',
     summary:
       'Native iOS nutrition tracker designed around Apple Human Interface Guidelines—uniting sub-second food and barcode camera scanning, voice logging, calorie and macro rings, Apple HealthKit sync, and live Home Screen widgets.',
+    challenge:
+      'Make daily meal logging feel effortless on iOS—combining instant camera food capture, barcode scanning, voice notes, and live Home Screen widgets without subscription bloat.',
+    engineering:
+      'Engineered a native SwiftUI iOS 17+ app using AVFoundation camera pipelines, Apple HealthKit energy sync, App Group WidgetKit timelines, and local-first Supabase persistence.',
     modules: [
       '1-Tap Food & Barcode Camera',
       'Voice & Quick Text Logging',
@@ -256,6 +285,72 @@ export const TECH_STACK = [
   'Realtime DB',
   'Tailwind CSS',
   'GitHub Actions',
+];
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Discovery & Architecture',
+    summary:
+      'Map user flows, physical venue constraints, data models, and security boundaries before writing UI.',
+  },
+  {
+    step: '02',
+    title: 'Interface & Motion Craft',
+    summary:
+      'Design custom brand tokens, responsive layouts, and 60/120fps micro-interactions tailored to each product.',
+  },
+  {
+    step: '03',
+    title: 'Mobile & Web Build',
+    summary:
+      'Ship native SwiftUI, cross-platform Flutter, and React + TypeScript operational consoles side by side.',
+  },
+  {
+    step: '04',
+    title: 'Cloud & Security Rules',
+    summary:
+      'Wire role-gated auth, atomic server transactions, and strict database rules from day one.',
+  },
+  {
+    step: '05',
+    title: 'Real-Device QA',
+    summary:
+      'Test physical QR flows, offline edge cases, accessibility, and multi-viewport ergonomics on real hardware.',
+  },
+  {
+    step: '06',
+    title: 'Launch & Continuity',
+    summary:
+      'Deploy via automated release pipelines and stay directly accountable for post-launch iteration.',
+  },
+];
+
+export const STACK_ITEMS: StackItem[] = [
+  { name: 'Swift', category: 'Mobile', tag: 'Native iOS', dotHex: '#38BDF8' },
+  { name: 'SwiftUI', category: 'Mobile', tag: 'iOS 17+ UI', dotHex: '#38BDF8' },
+  { name: 'Flutter', category: 'Mobile', tag: 'Cross-Platform', dotHex: '#38BDF8' },
+  { name: 'Dart', category: 'Mobile', tag: 'App Logic', dotHex: '#38BDF8' },
+  { name: 'Kotlin', category: 'Mobile', tag: 'Android SDK', dotHex: '#38BDF8' },
+  { name: 'WidgetKit', category: 'Mobile', tag: 'iOS Extensions', dotHex: '#38BDF8' },
+  { name: 'HealthKit', category: 'Mobile', tag: 'Telemetry', dotHex: '#38BDF8' },
+  { name: 'TypeScript', category: 'Web', tag: 'Type Safety', dotHex: '#34D399' },
+  { name: 'React 19', category: 'Web', tag: 'Admin & Web', dotHex: '#34D399' },
+  { name: 'Tailwind CSS', category: 'Web', tag: 'Design Tokens', dotHex: '#34D399' },
+  { name: 'Vite', category: 'Web', tag: 'Bundler', dotHex: '#34D399' },
+  { name: 'Framer Motion', category: 'Web', tag: 'Spring Motion', dotHex: '#34D399' },
+  { name: 'Python', category: 'Systems & Cloud', tag: 'Tooling & Scripts', dotHex: '#F97316' },
+  { name: 'Node.js', category: 'Systems & Cloud', tag: 'Backend APIs', dotHex: '#F97316' },
+  { name: 'C++', category: 'Systems & Cloud', tag: 'Systems Code', dotHex: '#F97316' },
+  { name: 'Java', category: 'Systems & Cloud', tag: 'OOP Systems', dotHex: '#F97316' },
+  { name: 'OpenGL / GLSL', category: 'Systems & Cloud', tag: '3D & Shaders', dotHex: '#F5C842' },
+  { name: 'SQL', category: 'Systems & Cloud', tag: 'Relational DB', dotHex: '#F5C842' },
+  { name: 'VHDL', category: 'Systems & Cloud', tag: 'Hardware Logic', dotHex: '#F5C842' },
+  { name: 'Supabase', category: 'Systems & Cloud', tag: 'Postgres & Sync', dotHex: '#34D399' },
+  { name: 'Realtime DB', category: 'Systems & Cloud', tag: 'Live Streams', dotHex: '#34D399' },
+  { name: 'Cloud Functions', category: 'Systems & Cloud', tag: 'Serverless', dotHex: '#F97316' },
+  { name: 'Security Rules', category: 'Systems & Cloud', tag: 'Access Control', dotHex: '#F97316' },
+  { name: 'GitHub Actions', category: 'Systems & Cloud', tag: 'CI / CD', dotHex: '#38BDF8' },
 ];
 
 export const ENGINEERING_PRINCIPLES = [

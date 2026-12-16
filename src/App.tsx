@@ -4,6 +4,7 @@ import type { ProjectItem } from './data/studio';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
+import { ProcessSection } from './components/ProcessSection';
 import { ArchitectureDiagram } from './components/ArchitectureDiagram';
 import { CapabilitiesBento } from './components/CapabilitiesBento';
 import { StudioSection } from './components/StudioSection';
@@ -28,6 +29,7 @@ export function App() {
             activeProjectId={activeProjectId}
             onSelectProject={setActiveProjectId}
           />
+          <ProcessSection />
           <ArchitectureDiagram />
           <CapabilitiesBento />
           <StudioSection />

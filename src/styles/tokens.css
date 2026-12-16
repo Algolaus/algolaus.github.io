@@ -18,10 +18,23 @@
   --palette-green-400: #4ade80;
   --palette-red-500: #ef4444;
 
+  /* Alternating Section Bands (Dark & Warm Editorial Light) */
+  --band-void: #06080b;
+  --band-obsidian: #0a0c10;
+  --band-navy-top: #0b1526;
+  --band-navy-bottom: #070b14;
+  --band-alabaster: #f5f4f0;
+  --band-stone: #eceae3;
+  --light-surface: #ffffff;
+  --light-ink: #111418;
+  --light-ink-muted: #4b5563;
+  --light-border: #e2dfd7;
+  --light-accent: #0284c7;
+
   /* Scoped Project Accents */
-  --project-reshape: #e8192c;
-  --project-nish: #d99b52;
-  --project-nobila: #c89b7b;
+  --project-reshape: #2d9d62;
+  --project-nish: #769672;
+  --project-calora: #ff7a7a;
 
   /* === LAYER 2: SEMANTIC === */
   --color-bg: var(--palette-obsidian);
